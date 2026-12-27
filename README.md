@@ -110,9 +110,10 @@ evidence before sharing. Missing required proof fails the policy.
 This is pre-1.0 software. Use an isolated target and a disposable copy
 of your data for the first drill. Build from this checkout with `make build`.
 
-The public history starts here. Earlier identifiers in recorded evidence
-refer to the original repository. The Go module path remains
-`github.com/r314tive/pgdrill` for build compatibility.
+[Download v0.3.0-alpha.33](https://github.com/r314tive/pgdrill/releases/tag/v0.3.0-alpha.33)
+or build from `github.com/r314tive/pgdrill`. When verifying alpha.33,
+use the [original signing identity](docs/release.md#distribution-status).
+Earlier evidence refers to the project before the public import.
 
 The standalone CLI does not require the internal controller or a hosted
 service. See the [v1.0 release contract](docs/v1.0-release-contract.md)

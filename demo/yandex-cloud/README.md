@@ -204,7 +204,7 @@ these commands from the repository root.
 RELEASE_DIR="$PWD/demo/yandex-cloud/.state/release/$VERSION"
 mkdir -p "$RELEASE_DIR"
 gh release download "$VERSION" \
-  --repo r314tive/pgdrill-public \
+  --repo r314tive/pgdrill \
   --dir "$RELEASE_DIR" \
   --pattern "pgdrill_${VERSION#v}_linux_amd64.tar.gz" \
   --pattern "pgdrill_${VERSION#v}_checksums.txt"

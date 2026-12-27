@@ -5,8 +5,8 @@
 Вам понадобятся Git, Make и версия Go из файла `.go-version`.
 
 ```sh
-git clone https://github.com/r314tive/pgdrill-public.git
-cd pgdrill-public
+git clone https://github.com/r314tive/pgdrill.git
+cd pgdrill
 make build
 ./bin/pgdrill version
 ```
@@ -127,8 +127,11 @@ SH
 ## Проверка подписи
 
 Задайте `PGDRILL_RELEASE_REPOSITORY` по проверенным сведениям о выпуске.
-Историческую alpha.32 подписал `r314tive/pgdrill`. Для выпусков
-этой редакции используется `r314tive/pgdrill-public`.
+Для [v0.3.0-alpha.33](https://github.com/r314tive/pgdrill/releases/tag/v0.3.0-alpha.33)
+укажите `r314tive/pgdrill-public` и коммит
+`b711302c813391d496dc84de3c258240ebaed1e3`. Подпись сохраняет имя
+репозитория на момент выпуска. Для новых выпусков после переименования
+и архивной alpha.32 подписант — `r314tive/pgdrill`.
 
 Для релиза, подписанного процессом выпуска в GitHub Actions, получите файл подписи
 `pgdrill_${PGDRILL_VERSION}_checksums.sigstore.json` вместе с контрольными суммами.

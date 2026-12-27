@@ -53,7 +53,7 @@ make compatibility-retain-native \
   NATIVE_ARTIFACT_NAME=compatibility-<run>-<attempt>-full-amd64 \
   NATIVE_CAMPAIGN=<stable-id> \
   NATIVE_EVIDENCE_OUTPUT=compatibility/evidence/<bundle> \
-  NATIVE_RUN_URL=https://github.com/r314tive/pgdrill-public/actions/runs/<run>
+  NATIVE_RUN_URL=https://github.com/r314tive/pgdrill/actions/runs/<run>
 make compatibility-summary
 ```
 
@@ -83,7 +83,7 @@ make compatibility-package-native \
   NATIVE_ARTIFACT_NAME=compatibility-<run>-<attempt>-full-amd64 \
   NATIVE_CAMPAIGN=<stable-id> \
   NATIVE_EVIDENCE_OUTPUT=/path/to/candidate-native-evidence \
-  NATIVE_RUN_URL=https://github.com/r314tive/pgdrill-public/actions/runs/<run>
+  NATIVE_RUN_URL=https://github.com/r314tive/pgdrill/actions/runs/<run>
 ```
 
 The output is a self-contained directory with bundle-relative evidence

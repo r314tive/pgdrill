@@ -585,7 +585,7 @@ func verifyOCIImage(
 		"org.opencontainers.image.version":     opts.Version,
 		"org.opencontainers.image.revision":    opts.Commit,
 		"org.opencontainers.image.created":     expectedDate.Format(time.RFC3339),
-		"org.opencontainers.image.source":      "https://github.com/r314tive/pgdrill-public",
+		"org.opencontainers.image.source":      "https://github.com/r314tive/pgdrill",
 		"org.opencontainers.image.licenses":    "Apache-2.0",
 		"org.opencontainers.image.base.name":   containerBaseName,
 		"org.opencontainers.image.base.digest": containerBaseDigest,

@@ -154,7 +154,7 @@ func TestLoadAndBuildNativeCampaignFromRetainedReport(t *testing.T) {
 		matrix,
 		"test-native",
 		"compatibility/evidence/test-native",
-		"https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"https://github.com/r314tive/pgdrill/actions/runs/1",
 		"compatibility-1-1-full-arm64",
 	)
 	if err != nil {
@@ -198,7 +198,7 @@ func TestLoadAndBuildNativeCampaignFromRetainedReport(t *testing.T) {
 		matrix,
 		"test-native-overlay",
 		"",
-		"https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"https://github.com/r314tive/pgdrill/actions/runs/1",
 		"compatibility-1-1-full-arm64",
 	)
 	if err != nil {
@@ -241,7 +241,7 @@ func TestLoadAndBuildNativeCampaignFromRetainedReport(t *testing.T) {
 		matrix,
 		"test-native-corrupt",
 		"compatibility/evidence/test-native-corrupt",
-		"https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"https://github.com/r314tive/pgdrill/actions/runs/1",
 		"compatibility-1-1-full-arm64",
 	); err == nil || !strings.Contains(err.Error(), "retry readiness") {
 		t.Fatalf("corrupt recovery result error = %v", err)
@@ -349,7 +349,7 @@ func TestWriteNativeEvidenceBundleRejectsUnsafeOrOversizedFiles(t *testing.T) {
 }
 
 func TestValidateNativeSourceIdentity(t *testing.T) {
-	validURL := "https://github.com/r314tive/pgdrill-public/actions/runs/31588730216"
+	validURL := "https://github.com/r314tive/pgdrill/actions/runs/31588730216"
 	validArtifact := "compatibility-31588730216-1-full-amd64"
 	if err := validateNativeSourceIdentity(validURL, validArtifact, "linux/amd64"); err != nil {
 		t.Fatalf("validateNativeSourceIdentity() error = %v", err)
@@ -361,7 +361,7 @@ func TestValidateNativeSourceIdentity(t *testing.T) {
 	}{
 		"scheme":       {runURL: strings.Replace(validURL, "https://", "http://", 1), artifact: validArtifact, platform: "linux/amd64"},
 		"host":         {runURL: strings.Replace(validURL, "github.com", "example.com", 1), artifact: validArtifact, platform: "linux/amd64"},
-		"repository":   {runURL: strings.Replace(validURL, "r314tive/pgdrill-public", "someone/fork", 1), artifact: validArtifact, platform: "linux/amd64"},
+		"repository":   {runURL: strings.Replace(validURL, "r314tive/pgdrill", "someone/fork", 1), artifact: validArtifact, platform: "linux/amd64"},
 		"query":        {runURL: validURL + "?token=redacted", artifact: validArtifact, platform: "linux/amd64"},
 		"run_id":       {runURL: validURL, artifact: "compatibility-1-1-full-amd64", platform: "linux/amd64"},
 		"architecture": {runURL: validURL, artifact: validArtifact, platform: "linux/arm64"},

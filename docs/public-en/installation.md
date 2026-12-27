@@ -5,8 +5,8 @@
 Use Git, Make and the Go version recorded in `.go-version`.
 
 ```sh
-git clone https://github.com/r314tive/pgdrill-public.git
-cd pgdrill-public
+git clone https://github.com/r314tive/pgdrill.git
+cd pgdrill
 make build
 ./bin/pgdrill version
 ```
@@ -122,8 +122,11 @@ This checks the chosen build, not its compatibility with a backup repository.
 ## Signature verification
 
 Set `PGDRILL_RELEASE_REPOSITORY` from the trusted release record.
-Historical alpha.32 was signed by `r314tive/pgdrill`. Releases from
-this source edition use `r314tive/pgdrill-public`.
+For [v0.3.0-alpha.33](https://github.com/r314tive/pgdrill/releases/tag/v0.3.0-alpha.33)
+use `r314tive/pgdrill-public` and commit
+`b711302c813391d496dc84de3c258240ebaed1e3`. The signature records the
+name at signing time. Releases after the rename and historical alpha.32
+use `r314tive/pgdrill`.
 
 For a release signed by the project's GitHub workflow, obtain its
 `pgdrill_${PGDRILL_VERSION}_checksums.sigstore.json` bundle alongside the

@@ -6,16 +6,17 @@ compatibility evidence claimed by that release.
 
 ## Distribution Status
 
-This source repository has no imported tags or release assets. The release
-workflow publishes only when a version tag is pushed to its repository;
-a branch push runs CI without publishing a release or image.
+[v0.3.0-alpha.33](https://github.com/r314tive/pgdrill/releases/tag/v0.3.0-alpha.33)
+is the first public source release, built from
+`b711302c813391d496dc84de3c258240ebaed1e3` on 2026-12-27.
+The [release workflow](https://github.com/r314tive/pgdrill/actions/runs/52045468961)
+signed it as `r314tive/pgdrill-public` before the rename. Use that identity
+for the checksum manifest, SBOM and [container](container-image.md).
+New releases use `r314tive/pgdrill` as the signing repository.
 
-The latest verified prerelease from the original repository is
-`v0.3.0-alpha.32`,
-published on 2026-09-09. GitHub archive delivery requires repository access;
-the OCI image supports anonymous retrieval by digest. Public archive-mirror
-and wiki deployment remain separate and have not been completed for this
-release. External users can receive the same verified files directly.
+A branch push only runs CI. The release workflow runs on version tags.
+The records below through alpha.32 describe earlier builds from the
+original repository.
 
 The alpha.30 candidate was not published. The alpha.31 tag is retained, but its
 publication stopped at OCI verification before signing or publishing assets.
@@ -254,7 +255,7 @@ gh workflow run compatibility.yml \
 RUN_SHA="$(gh run view "$RUN_ID" --json headSha --jq .headSha)"
 RUN_CONCLUSION="$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)"
 RUN_URL="$(gh run view "$RUN_ID" --json url --jq .url)"
-RUN_ATTEMPT="$(gh api "repos/r314tive/pgdrill-public/actions/runs/$RUN_ID" --jq .run_attempt)"
+RUN_ATTEMPT="$(gh api "repos/r314tive/pgdrill/actions/runs/$RUN_ID" --jq .run_attempt)"
 test "$RUN_SHA" = "$COMMIT"
 test "$RUN_CONCLUSION" = success
 
@@ -263,7 +264,7 @@ SUPPLEMENTAL_ARTIFACT="candidate-evidence-${RUN_ID}-${RUN_ATTEMPT}-linux-amd64"
 NATIVE_ARTIFACT_ROOT="$(mktemp -d)"
 SUPPLEMENTAL_ARTIFACT_ROOT="$(mktemp -d)"
 OUTPUT="${TMPDIR:-/tmp}/pgdrill-candidate-evidence-${VERSION#v}-${COMMIT}"
-REPOSITORY=r314tive/pgdrill-public
+REPOSITORY=r314tive/pgdrill
 
 NATIVE_ARTIFACT_ID="$(gh api \
   "repos/$REPOSITORY/actions/runs/$RUN_ID/artifacts?name=$NATIVE_ARTIFACT" \
@@ -520,7 +521,10 @@ Run from the checkout containing the trusted release tag of this edition:
 
 ```sh
 VERSION="${PGDRILL_RELEASE_TAG:?Set the verified release tag including v}"
-REPOSITORY=r314tive/pgdrill-public
+REPOSITORY=r314tive/pgdrill
+if [ "$VERSION" = v0.3.0-alpha.33 ]; then
+  REPOSITORY=r314tive/pgdrill-public
+fi
 NAME="${VERSION#v}"
 COMMIT="$(git rev-list -n 1 "$VERSION")"
 IDENTITY="https://github.com/$REPOSITORY/.github/workflows/release.yml@refs/tags/$VERSION"
@@ -553,7 +557,7 @@ cosign verify \
   --certificate-github-workflow-ref "refs/tags/$VERSION" \
   --certificate-github-workflow-sha "$COMMIT" \
   --certificate-github-workflow-trigger push \
-  "ghcr.io/$REPOSITORY:$VERSION"
+  "ghcr.io/r314tive/pgdrill-public:$VERSION"
 ```
 
 ## Tag Automation

@@ -1438,7 +1438,7 @@ func validateCandidateEvidenceSourceIdentity(runURL, artifactName, platform stri
 		return fmt.Errorf("candidate evidence run URL %q is invalid", runURL)
 	}
 	parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
-	if len(parts) != 5 || parts[0] != "r314tive" || parts[1] != "pgdrill-public" ||
+	if len(parts) != 5 || parts[0] != "r314tive" || parts[1] != "pgdrill" ||
 		parts[2] != "actions" || parts[3] != "runs" || parts[4] != artifactNameParts[1] {
 		return fmt.Errorf("candidate evidence run URL %q does not match artifact %q", runURL, artifactName)
 	}

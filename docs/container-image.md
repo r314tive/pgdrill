@@ -68,8 +68,11 @@ Release images are identified by immutable digest. The tag workflow attaches
 BuildKit SBOM/provenance records and a keyless Sigstore signature to the
 manifest digest. Verify the signature before use. Take the repository
 identity from the trusted release record, not from the untrusted image.
-Use `r314tive/pgdrill` for historical alpha.32 and
-`r314tive/pgdrill-public` for releases of this source edition:
+For alpha.33 use `r314tive/pgdrill-public` and
+`ghcr.io/r314tive/pgdrill-public@sha256:780e782368fbb934850d25a4e68f5a26f5b740ded4ba137b1bae5ca3436a93e4`.
+Historical alpha.32 and releases signed after the rename use
+`r314tive/pgdrill` as the signing repository. The public image package
+remains at `ghcr.io/r314tive/pgdrill-public`.
 
 ```sh
 sh -eu <<'SH'

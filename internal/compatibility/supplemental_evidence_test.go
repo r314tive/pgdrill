@@ -149,7 +149,7 @@ func TestLoadAndBuildSupplementalCampaign(t *testing.T) {
 		matrix,
 		"test-candidate",
 		"",
-		"https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"https://github.com/r314tive/pgdrill/actions/runs/1",
 		"candidate-evidence-1-1-linux-arm64",
 	)
 	if err != nil {
@@ -383,7 +383,7 @@ func TestSupplementalCampaignRejectsDirtyArtifactVerification(t *testing.T) {
 		matrix,
 		"dirty-artifact",
 		"",
-		"https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"https://github.com/r314tive/pgdrill/actions/runs/1",
 		"candidate-evidence-1-1-linux-arm64",
 	); err == nil || !strings.Contains(err.Error(), "not clean and fully referenced") {
 		t.Fatalf("dirty artifact verification error = %v", err)
@@ -816,7 +816,7 @@ func writeSupplementalChecksums(t *testing.T, root string) {
 }
 
 func TestSourceEditionRejectsOtherPublishers(t *testing.T) {
-	for _, repository := range []string{"r314tive/pgdrill", "someone/pgdrill-public"} {
+	for _, repository := range []string{"r314tive/pgdrill-public", "r314tive/pgdrill-private", "someone/pgdrill"} {
 		run := "https://github.com/" + repository + "/actions/runs/1"
 		if validateNativeSourceIdentity(run, "compatibility-1-1-full-amd64", "linux/amd64") == nil {
 			t.Errorf("accepted native evidence from %s", repository)

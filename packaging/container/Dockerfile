@@ -16,9 +16,9 @@ ARG SOURCE_DATE_EPOCH
 
 LABEL org.opencontainers.image.title="pgdrill" \
       org.opencontainers.image.description="PostgreSQL recovery readiness engine" \
-      org.opencontainers.image.url="https://github.com/r314tive/pgdrill-public" \
-      org.opencontainers.image.source="https://github.com/r314tive/pgdrill-public" \
-      org.opencontainers.image.documentation="https://github.com/r314tive/pgdrill-public/blob/main/docs/container-image.md" \
+      org.opencontainers.image.url="https://github.com/r314tive/pgdrill" \
+      org.opencontainers.image.source="https://github.com/r314tive/pgdrill" \
+      org.opencontainers.image.documentation="https://github.com/r314tive/pgdrill/blob/main/docs/container-image.md" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${COMMIT}" \

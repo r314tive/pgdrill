@@ -43,7 +43,7 @@ func TestRunRequiresCompleteStandaloneSupplementalArguments(t *testing.T) {
 		"-artifact-name", "compatibility-1-1-full-amd64",
 		"-campaign", "candidate",
 		"-output", "output",
-		"-run-url", "https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"-run-url", "https://github.com/r314tive/pgdrill/actions/runs/1",
 		"-supplemental-artifact", "supplemental",
 	}
 	var stdout, stderr bytes.Buffer
@@ -67,10 +67,10 @@ func TestRunRequiresOneCandidateWorkflowRun(t *testing.T) {
 		"-artifact-name", "compatibility-1-1-full-amd64",
 		"-campaign", "candidate",
 		"-output", "output",
-		"-run-url", "https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"-run-url", "https://github.com/r314tive/pgdrill/actions/runs/1",
 		"-supplemental-artifact", "supplemental",
 		"-supplemental-artifact-name", "candidate-evidence-2-1-linux-amd64",
-		"-supplemental-run-url", "https://github.com/r314tive/pgdrill-public/actions/runs/2",
+		"-supplemental-run-url", "https://github.com/r314tive/pgdrill/actions/runs/2",
 		"-standalone",
 	}
 	var stdout, stderr bytes.Buffer
@@ -178,7 +178,7 @@ func TestRunPackagesStandaloneNativeEvidence(t *testing.T) {
 		"-definition", definitionPath,
 		"-output", outputPath,
 		"-repository-root", repositoryRoot,
-		"-run-url", "https://github.com/r314tive/pgdrill-public/actions/runs/1",
+		"-run-url", "https://github.com/r314tive/pgdrill/actions/runs/1",
 		"-standalone",
 	}
 	var stdout, stderr bytes.Buffer

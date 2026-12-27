@@ -46,8 +46,8 @@ To build the source edition, use the Go version in
 [`.go-version`](../.go-version):
 
 ```sh
-git clone https://github.com/r314tive/pgdrill-public.git
-cd pgdrill-public
+git clone https://github.com/r314tive/pgdrill.git
+cd pgdrill
 make build
 ./bin/pgdrill version
 ```

@@ -827,7 +827,7 @@ func writeOCIFixture(t *testing.T, options ociFixtureOptions) (string, string) {
 					"org.opencontainers.image.version":     ociTestVersion,
 					"org.opencontainers.image.revision":    ociTestCommit,
 					"org.opencontainers.image.created":     ociTestDate,
-					"org.opencontainers.image.source":      "https://github.com/r314tive/pgdrill-public",
+					"org.opencontainers.image.source":      "https://github.com/r314tive/pgdrill",
 					"org.opencontainers.image.licenses":    license,
 					"org.opencontainers.image.base.name":   containerBaseName,
 					"org.opencontainers.image.base.digest": containerBaseDigest,

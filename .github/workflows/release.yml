@@ -183,7 +183,8 @@ jobs:
       id-token: write
     env:
       REGISTRY: ghcr.io
-      IMAGE_NAME: ${{ github.repository }}
+      # Keep the existing public package independent of the Git repository name.
+      IMAGE_NAME: ${{ github.repository_owner }}/pgdrill-public
       SBOM_GENERATOR: docker.io/docker/buildkit-syft-scanner@sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68
       DOCKER_BUILD_RECORD_UPLOAD: "false"
     steps:
