@@ -1,10 +1,10 @@
 module github.com/r314tive/pgdrill
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/ncruces/go-sqlite3 v0.35.3
-	golang.org/x/sys v0.47.0
+	golang.org/x/sys v0.51.0
 	golang.org/x/text v0.40.0
 	golang.org/x/tools v0.47.0
 	gopkg.in/yaml.v3 v3.0.1
