@@ -5,6 +5,7 @@ download_versions:
   - v0.3.0-alpha.29
   - v0.3.0-alpha.32
   - v0.3.0-alpha.33
+  - v0.3.0-alpha.34
 locales:
   - code: ru
     docs_dir: docs/public

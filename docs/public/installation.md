@@ -11,6 +11,14 @@ make build
 ./bin/pgdrill version
 ```
 
+## go install
+
+```sh
+go install github.com/r314tive/pgdrill/cmd/pgdrill@v0.3.0-alpha.34
+```
+
+CLI покажет версию модуля. Чтобы получить сборку с хешем коммита и датой, скачайте подписанный архив.
+
 ## Готовая сборка
 
 Если вы используете архив из GitHub Releases, сверьте его с тегом

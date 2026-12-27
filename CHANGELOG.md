@@ -8,6 +8,19 @@ called out explicitly even while the major version is `0`.
 
 ## [Unreleased]
 
+## [0.3.0-alpha.34] - 2026-12-27
+
+### Installation
+
+- `pgdrill version` now shows the Go module version after
+  `go install github.com/r314tive/pgdrill/cmd/pgdrill@v0.3.0-alpha.34`.
+  Signed binaries still print the release tag, commit and build date.
+  The build identity stored in reports is unchanged.
+- Verify this release against `r314tive/pgdrill` and the
+  [release workflow](https://github.com/r314tive/pgdrill/blob/v0.3.0-alpha.34/.github/workflows/release.yml).
+  The container remains at `ghcr.io/r314tive/pgdrill-public:v0.3.0-alpha.34`.
+  Only alpha.33 uses the former signing repository `r314tive/pgdrill-public`.
+
 ## [0.3.0-alpha.33] - 2026-12-27
 
 ### First public source release

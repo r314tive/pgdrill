@@ -11,6 +11,14 @@ make build
 ./bin/pgdrill version
 ```
 
+## go install
+
+```sh
+go install github.com/r314tive/pgdrill/cmd/pgdrill@v0.3.0-alpha.34
+```
+
+The CLI prints the module version. Use the signed archive below for a release build with a commit and build date.
+
 ## Release archive
 
 When using a binary from GitHub Releases, match it to the tag and commit
