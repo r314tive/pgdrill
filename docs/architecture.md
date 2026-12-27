@@ -146,8 +146,8 @@ PostgreSQL's base-backup stop-point boundary without pretending that catalog
 metadata alone proves WAL continuity. `backup_id` selection uses a canonical
 catalog ID and enforces the same availability and timestamp boundary. Arbitrary
 selector implementations are not part of `DrillRequest`, so selection intent
-has a deterministic encoding. Within `latest_available`, candidates sort by
-descending effective timestamp (`finished_at`, then `started_at`, then
+has a deterministic encoding. Within `latest_available`, one pass selects
+the latest effective timestamp (`finished_at`, then `started_at`, then
 `last_modified_at`). Equal effective timestamps, including two missing
 timestamps, use ascending canonical provider-scoped backup ID as the final
 tie-break, so provider enumeration order cannot change selection.

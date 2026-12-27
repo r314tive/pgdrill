@@ -30,13 +30,14 @@ func matchInventory(r model.DrillResult, inv Inventory) error {
 			return fmt.Errorf("inventory repository mismatch")
 		}
 	}
-	byKey := make(map[string]Object, len(inv.Objects))
-	for _, o := range inv.Objects {
+	byKey := make(map[string]*Object, len(inv.Objects))
+	for i := range inv.Objects {
+		o := &inv.Objects[i]
 		byKey[o.Key] = o
 	}
 	for _, x := range r.ObjectReads {
-		o, ok := byKey[x.Key]
-		if !ok || o.VersionID != x.VersionID || o.Size != x.Size || o.SHA256 != x.SHA256 {
+		o := byKey[x.Key]
+		if o == nil || o.VersionID != x.VersionID || o.Size != x.Size || o.SHA256 != x.SHA256 {
 			return fmt.Errorf("object read differs from inventory")
 		}
 	}

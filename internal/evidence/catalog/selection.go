@@ -2,7 +2,6 @@ package catalog
 
 import (
 	"fmt"
-	"sort"
 	"strings"
 	"time"
 
@@ -26,32 +25,29 @@ func (LatestAvailableSelector) Select(catalog model.BackupCatalog, target model.
 		timestampTarget = &value
 	}
 
-	candidates := make([]model.Backup, 0, len(catalog.Backups))
-	for _, backup := range catalog.Backups {
+	best := -1
+	var latest time.Time
+	for i := range catalog.Backups {
+		backup := &catalog.Backups[i]
 		if backup.Status != model.BackupStatusAvailable {
 			continue
 		}
 		if timestampTarget != nil && (backup.FinishedAt == nil || backup.FinishedAt.IsZero() || !backup.FinishedAt.Before(*timestampTarget)) {
 			continue
 		}
-		candidates = append(candidates, backup)
+		at := backupSortTime(backup)
+		if best < 0 || at.After(latest) || (at.Equal(latest) && backup.ID < catalog.Backups[best].ID) {
+			best, latest = i, at
+		}
 	}
-	if len(candidates) == 0 {
+	if best < 0 {
 		if timestampTarget != nil {
 			return model.Backup{}, fmt.Errorf("no available backups finished before recovery target timestamp %s in %s catalog", timestampTarget.Format(time.RFC3339Nano), catalog.Provider)
 		}
 		return model.Backup{}, fmt.Errorf("no available backups in %s catalog", catalog.Provider)
 	}
 
-	sort.Slice(candidates, func(i, j int) bool {
-		leftTime := backupSortTime(candidates[i])
-		rightTime := backupSortTime(candidates[j])
-		if !leftTime.Equal(rightTime) {
-			return leftTime.After(rightTime)
-		}
-		return candidates[i].ID < candidates[j].ID
-	})
-	return candidates[0], nil
+	return catalog.Backups[best], nil
 }
 
 func SelectBackup(selection model.BackupSelection, catalog model.BackupCatalog, target model.RecoveryTarget) (model.Backup, error) {
@@ -104,7 +100,7 @@ func selectBackupByID(id string, catalog model.BackupCatalog, target model.Recov
 	return model.Backup{}, fmt.Errorf("selected backup %q is not in the %s catalog", id, catalog.Provider)
 }
 
-func backupSortTime(backup model.Backup) time.Time {
+func backupSortTime(backup *model.Backup) time.Time {
 	for _, value := range []*time.Time{
 		backup.FinishedAt,
 		backup.StartedAt,

@@ -126,7 +126,7 @@ func Validate(r model.DrillResult) error {
 	base := root + "/basebackups_005/" + r.Backup.ProviderID + "/tar_partitions/"
 	wal := root + "/wal_005/"
 	var hasBase, hasWAL bool
-	seen := map[string]model.ObjectRead{}
+	seen := map[string]int{}
 	var bytes int
 	for i, x := range r.ObjectReads {
 		if !Fits(&bytes, x) || !ValidKey(x.Key) || !strings.HasPrefix(x.Key, root+"/") ||
@@ -153,10 +153,14 @@ func Validate(r model.DrillResult) error {
 		if phase == (window{}) {
 			return fmt.Errorf("object transfer outside WAL-G command and recovery windows")
 		}
-		if prev, ok := seen[x.Key]; ok && (prev.VersionID != x.VersionID || prev.SHA256 != x.SHA256 || prev.Size != x.Size) {
-			return fmt.Errorf("inconsistent versions for one archive object")
+		if first, ok := seen[x.Key]; ok {
+			prev := &r.ObjectReads[first]
+			if prev.VersionID != x.VersionID || prev.SHA256 != x.SHA256 || prev.Size != x.Size {
+				return fmt.Errorf("inconsistent versions for one archive object")
+			}
+		} else {
+			seen[x.Key] = i
 		}
-		seen[x.Key] = x
 		if x.Size > 0 && phase == fetch && strings.HasPrefix(x.Key, base) && partName.MatchString(strings.TrimPrefix(x.Key, base)) {
 			hasBase = true
 		}
