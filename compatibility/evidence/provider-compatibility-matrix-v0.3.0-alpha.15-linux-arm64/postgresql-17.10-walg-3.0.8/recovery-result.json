@@ -1,0 +1,144 @@
+{
+  "schema_version": "pgdrill.attempt-recovery-result/v1",
+  "plan_digest": "sha256:3de2b56c0b3da0650d8cd435e7d5400181eacbedcfaec0df1ffe29a44c3ea22c",
+  "attempt": {
+    "run_id": "integration-walg-killed-20260812T025609Z",
+    "attempt_id": "attempt-1",
+    "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+  },
+  "checkpoints": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:1003cdac1b7496154c70ebad48ab49638f068b9379e8db7ba9bd8654b5967943",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T025609Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "target_preparation",
+        "kind": "target_prepare",
+        "name": "prepare-target",
+        "ordinal": 0
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:56:09.393213133Z",
+      "updated_at": "2026-08-12T02:56:09.396509758Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:4479376553ef1707059ef022173a983216befd54b38df50a8f27a9f33767931c",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T025609Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "wal-g-backup-fetch",
+        "ordinal": 1
+      },
+      "state": "unknown",
+      "started_at": "2026-08-12T02:56:09.398178508Z",
+      "updated_at": "2026-08-12T02:56:09.478405299Z",
+      "reconciled": true,
+      "message": "operation receipt is absent; mutation outcome cannot be proven"
+    }
+  ],
+  "cleanup_checkpoint": {
+    "schema_version": "pgdrill.operation-checkpoint/v1",
+    "operation": {
+      "key": "sha256:7fcf104bb86ee8f00820e0da6c95d332ef6c4d581ecf0ac22bef73f68a1f766a",
+      "identity": {
+        "run_id": "integration-walg-killed-20260812T025609Z",
+        "attempt_id": "attempt-1",
+        "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+      },
+      "stage": "target_cleanup",
+      "kind": "target_cleanup",
+      "name": "recover-cleanup-target",
+      "ordinal": 1073741824
+    },
+    "state": "succeeded",
+    "started_at": "2026-08-12T02:56:09.479807674Z",
+    "updated_at": "2026-08-12T02:56:09.480898341Z",
+    "reconciled": true,
+    "message": "local target work_dir is absent"
+  },
+  "evidence": [
+    {
+      "id": "local:operation-reconcile:2026-08-12T02:56:09.478400883Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:56:09.478400883Z",
+      "attributes": {
+        "disposition": "unknown",
+        "operation": "operation-reconcile",
+        "operation_key": "sha256:4479376553ef1707059ef022173a983216befd54b38df50a8f27a9f33767931c",
+        "work_dir": "/validation/work/restore"
+      }
+    },
+    {
+      "id": "local:operation-reconcile:2026-08-12T02:56:09.480837549Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:56:09.480837549Z",
+      "attributes": {
+        "disposition": "not_applied",
+        "operation": "operation-reconcile",
+        "operation_key": "sha256:7fcf104bb86ee8f00820e0da6c95d332ef6c4d581ecf0ac22bef73f68a1f766a",
+        "work_dir": "/validation/work/restore"
+      }
+    },
+    {
+      "id": "local:destroy:2026-08-12T02:56:09.480889174Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:56:09.480889174Z",
+      "attributes": {
+        "cleanup": "removed",
+        "operation": "destroy",
+        "work_dir": "/validation/work/restore"
+      }
+    },
+    {
+      "id": "local:operation-reconcile:2026-08-12T02:56:09.480894799Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:56:09.480894799Z",
+      "attributes": {
+        "disposition": "completed",
+        "operation": "operation-reconcile",
+        "operation_key": "sha256:7fcf104bb86ee8f00820e0da6c95d332ef6c4d581ecf0ac22bef73f68a1f766a",
+        "work_dir": "/validation/work/restore"
+      }
+    }
+  ],
+  "unresolved_operations": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:4479376553ef1707059ef022173a983216befd54b38df50a8f27a9f33767931c",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T025609Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "wal-g-backup-fetch",
+        "ordinal": 1
+      },
+      "state": "unknown",
+      "started_at": "2026-08-12T02:56:09.398178508Z",
+      "updated_at": "2026-08-12T02:56:09.478405299Z",
+      "reconciled": true,
+      "message": "operation receipt is absent; mutation outcome cannot be proven"
+    }
+  ],
+  "source_reconciliation_complete": false,
+  "target_ready_for_retry": true,
+  "history_preserved": true,
+  "already_clean": false
+}

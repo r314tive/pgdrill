@@ -1,0 +1,66 @@
+{
+  "_type": "https://in-toto.io/Statement/v0.1",
+  "predicateType": "https://slsa.dev/provenance/v0.2",
+  "subject": [
+    {
+      "name": "pkg:docker/pgdrill-local@v0.3.0-alpha.29?platform=linux%2Famd64",
+      "digest": {
+        "sha256": "7247d953ae96625f5d385b20b297327866e63de09f34ea4d4b45f994a92fe445"
+      }
+    }
+  ],
+  "predicate": {
+    "builder": {
+      "id": ""
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "args": {
+          "build-arg:ARCHIVE_VERSION": "0.3.0-alpha.29",
+          "build-arg:VERSION": "v0.3.0-alpha.29"
+        },
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ]
+      },
+      "environment": {
+        "platform": "linux/amd64"
+      }
+    },
+    "metadata": {
+      "buildInvocationID": "z29m6y4y8a8jnjtdbf90aqiwq",
+      "buildStartedOn": "2026-08-19T11:59:57.250887886Z",
+      "buildFinishedOn": "2026-08-19T12:00:02.890550083Z",
+      "completeness": {
+        "parameters": true,
+        "environment": true,
+        "materials": false
+      },
+      "reproducible": false
+    },
+    "materials": [
+      {
+        "uri": "pkg:docker/docker/buildkit-syft-scanner?digest=sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68",
+        "digest": {
+          "sha256": "79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68"
+        }
+      },
+      {
+        "uri": "pkg:docker/debian@bookworm-slim?digest=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818&platform=linux%2Famd64",
+        "digest": {
+          "sha256": "7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"
+        }
+      }
+    ]
+  }
+}

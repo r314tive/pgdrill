@@ -1,0 +1,951 @@
+{
+  "schema_version": "pgdrill.report/v2",
+  "pgdrill_version": "pgdrill v0.0.0-integration (b88ac851f47b3e2869c165ac6b418aeabfac9cf4, 2026-08-12T10:34:22Z)",
+  "id": "integration-walg-killed-20260812T105036Z",
+  "attempt_id": "attempt-2",
+  "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d",
+  "spec": {
+    "schema_version": "pgdrill.drill-spec/v1",
+    "mode": "native",
+    "cluster": "integration-walg-postgresql",
+    "source": {
+      "ref": {
+        "id": "integration-walg-postgresql",
+        "driver": "wal-g",
+        "revision": "sha256:94162c831c8d838f19ed63e9c6c3aa434bf1b5accc1946c2e721db7d132f5403"
+      },
+      "provider": "wal-g"
+    },
+    "backup_selection": {
+      "type": "latest_available"
+    },
+    "target": {
+      "ref": {
+        "id": "/validation/work/restore",
+        "driver": "local",
+        "revision": "sha256:23049ca1ae9d09b5b1a0d0250226738bb1b4a8e0b7084fa93beb8d69996df452"
+      },
+      "spec": {
+        "type": "local",
+        "work_dir": "/validation/work/restore"
+      }
+    },
+    "recovery_target": {
+      "type": "latest"
+    },
+    "policy": {
+      "maximum_rto": "5m0s",
+      "maximum_rpo": "10m0s",
+      "maximum_backup_age": "10m0s",
+      "require_recovery_target": true,
+      "require_cleanup": true
+    },
+    "probe_profile": {
+      "ref": {
+        "id": "integration-walg-postgresql/inline",
+        "driver": "inline",
+        "revision": "sha256:d8da16a1ae6193da95c17cd91b3f6ecad380532bf74568da8f3b6b9250386b83"
+      },
+      "probes": [
+        {
+          "type": "pg_isready",
+          "name": "pg_isready"
+        },
+        {
+          "type": "sql",
+          "name": "post_backup_wal_replayed"
+        },
+        {
+          "type": "amcheck",
+          "name": "structural_amcheck"
+        },
+        {
+          "type": "pg_dump",
+          "name": "schema_dump"
+        }
+      ]
+    }
+  },
+  "cluster": "integration-walg-postgresql",
+  "provider": "wal-g",
+  "backup": {
+    "id": "wal-g:base_000000010000000000000002",
+    "provider": "wal-g",
+    "provider_id": "base_000000010000000000000002",
+    "kind": "full",
+    "status": "available",
+    "started_at": "2026-08-12T10:50:30.712435Z",
+    "finished_at": "2026-08-12T10:50:30.900426Z",
+    "last_modified_at": "2026-08-12T10:50:30.904774788Z",
+    "wal_range": {
+      "start_segment": "000000010000000000000002",
+      "start_lsn": "0/2000028",
+      "end_lsn": "0/2000100",
+      "timeline": "1"
+    },
+    "postgresql_version": "150018",
+    "data_directory": "/validation/source-data",
+    "hostname": "4a7f3b5ebe4e"
+  },
+  "target": {
+    "type": "local",
+    "work_dir": "/validation/work/restore"
+  },
+  "recovery_target": {
+    "type": "latest"
+  },
+  "started_at": "2026-08-12T10:50:36.400163524Z",
+  "finished_at": "2026-08-12T10:50:37.708820788Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "tool.wal-g",
+      "status": "passed",
+      "message": "wal-g version v3.0.8 f81943e 2026.01.21_14:26:12 PostgreSQL",
+      "evidence_ids": [
+        "doctor:wal-g:0:2026-08-12T10:50:36.433398833Z"
+      ],
+      "attributes": {
+        "binary": "/validation/wal-g-kill-wrapper",
+        "components": "provider.wal-g",
+        "normalized_version": "3.0.8",
+        "resolved_path": "/validation/wal-g-kill-wrapper",
+        "tool": "wal-g",
+        "version": "wal-g version v3.0.8 f81943e 2026.01.21_14:26:12 PostgreSQL",
+        "version_constraint": "\u003e=3.0.8,\u003c4.0.0",
+        "version_profile": "wal_verify.selected_backup"
+      }
+    },
+    {
+      "name": "tool.postgres",
+      "status": "passed",
+      "message": "postgres (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:postgres:1:2026-08-12T10:50:36.441129469Z"
+      ],
+      "attributes": {
+        "binary": "postgres",
+        "components": "target.local",
+        "resolved_path": "/usr/lib/postgresql/15/bin/postgres",
+        "tool": "postgres",
+        "version": "postgres (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.psql",
+      "status": "passed",
+      "message": "psql (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:psql:2:2026-08-12T10:50:36.444524258Z"
+      ],
+      "attributes": {
+        "binary": "psql",
+        "components": "recovery.target,probe.post_backup_wal_replayed",
+        "resolved_path": "/usr/lib/postgresql/15/bin/psql",
+        "tool": "psql",
+        "version": "psql (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_isready",
+      "status": "passed",
+      "message": "pg_isready (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_isready:3:2026-08-12T10:50:36.447428092Z"
+      ],
+      "attributes": {
+        "binary": "pg_isready",
+        "components": "probe.pg_isready",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_isready",
+        "tool": "pg_isready",
+        "version": "pg_isready (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_amcheck",
+      "status": "passed",
+      "message": "pg_amcheck (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_amcheck:4:2026-08-12T10:50:36.450435036Z"
+      ],
+      "attributes": {
+        "binary": "pg_amcheck",
+        "components": "probe.structural_amcheck",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_amcheck",
+        "tool": "pg_amcheck",
+        "version": "pg_amcheck (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_dump",
+      "status": "passed",
+      "message": "pg_dump (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_dump:5:2026-08-12T10:50:36.453752851Z"
+      ],
+      "attributes": {
+        "binary": "pg_dump",
+        "components": "probe.schema_dump",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_dump",
+        "tool": "pg_dump",
+        "version": "pg_dump (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "wal-g-wal-verify-integrity",
+      "status": "passed",
+      "evidence_ids": [
+        "wal-g:wal-verify:2026-08-12T10:50:36.517175887Z"
+      ],
+      "attributes": {
+        "backup_provider_id": "base_000000010000000000000002",
+        "check": "integrity",
+        "operation": "wal-verify",
+        "scope": "selected_backup",
+        "wal_verify_status": "OK"
+      }
+    },
+    {
+      "name": "recovery-target-attainment",
+      "status": "passed",
+      "message": "PostgreSQL runtime settings and recovery state prove target attainment",
+      "evidence_ids": [
+        "recovery-target:observe:2026-08-12T10:50:37.527477072Z"
+      ],
+      "attributes": {
+        "configured_recovery_target_action": "pause",
+        "proof_protocol": "pgdrill.recovery-observation/v2",
+        "recovery_state": "recovery_complete",
+        "recovery_target_inclusive": "default",
+        "recovery_target_timeline": "",
+        "recovery_target_type": "latest",
+        "recovery_target_value": ""
+      }
+    },
+    {
+      "name": "pg_isready",
+      "probe": "pg_isready",
+      "status": "passed",
+      "message": "pg_isready reported accepting connections",
+      "evidence_ids": [
+        "pg_isready:attempt:1:2026-08-12T10:50:37.53351826Z"
+      ],
+      "attributes": {
+        "attempt_count": "1",
+        "probe_name": "pg_isready",
+        "retained_attempt_evidence": "1"
+      }
+    },
+    {
+      "name": "post_backup_wal_replayed",
+      "probe": "sql",
+      "status": "passed",
+      "message": "SQL boolean assertion passed",
+      "evidence_ids": [
+        "sql:run:2026-08-12T10:50:37.540707763Z"
+      ],
+      "attributes": {
+        "assertion": "boolean_true",
+        "probe_name": "post_backup_wal_replayed"
+      }
+    },
+    {
+      "name": "structural_amcheck",
+      "probe": "amcheck",
+      "status": "passed",
+      "message": "pg_amcheck completed without reported corruption",
+      "evidence_ids": [
+        "pg_amcheck:run:2026-08-12T10:50:37.620134829Z"
+      ],
+      "attributes": {
+        "probe_name": "structural_amcheck"
+      }
+    },
+    {
+      "name": "schema_dump",
+      "probe": "pg_dump",
+      "status": "passed",
+      "message": "pg_dump completed successfully",
+      "evidence_ids": [
+        "pg_dump:run:2026-08-12T10:50:37.67142047Z"
+      ],
+      "attributes": {
+        "probe_name": "schema_dump"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "doctor:wal-g:0:2026-08-12T10:50:36.433398833Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.433398833Z",
+      "command": {
+        "path": "/validation/wal-g-kill-wrapper",
+        "resolved_path": "/validation/wal-g-kill-wrapper",
+        "args": [
+          "--version"
+        ],
+        "env": {
+          "WALG_COMPRESSION_METHOD": "lz4",
+          "WALG_FILE_PREFIX": "/validation/repository"
+        },
+        "started_at": "2026-08-12T10:50:36.404825253Z",
+        "finished_at": "2026-08-12T10:50:36.433398833Z",
+        "duration_millis": 28,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "wal-g version v3.0.8\tf81943e\t2026.01.21_14:26:12\tPostgreSQL\n",
+        "stdout_bytes": 60
+      },
+      "attributes": {
+        "components": "provider.wal-g",
+        "operation": "version",
+        "tool": "wal-g"
+      }
+    },
+    {
+      "id": "doctor:postgres:1:2026-08-12T10:50:36.441129469Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.441129469Z",
+      "command": {
+        "path": "postgres",
+        "resolved_path": "/usr/lib/postgresql/15/bin/postgres",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T10:50:36.433473864Z",
+        "finished_at": "2026-08-12T10:50:36.441129469Z",
+        "duration_millis": 7,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "postgres (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)\n",
+        "stdout_bytes": 54
+      },
+      "attributes": {
+        "components": "target.local",
+        "operation": "version",
+        "tool": "postgres"
+      }
+    },
+    {
+      "id": "doctor:psql:2:2026-08-12T10:50:36.444524258Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.444524258Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/15/bin/psql",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T10:50:36.441195283Z",
+        "finished_at": "2026-08-12T10:50:36.444524258Z",
+        "duration_millis": 3,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "psql (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)\n",
+        "stdout_bytes": 50
+      },
+      "attributes": {
+        "components": "recovery.target,probe.post_backup_wal_replayed",
+        "operation": "version",
+        "tool": "psql"
+      }
+    },
+    {
+      "id": "doctor:pg_isready:3:2026-08-12T10:50:36.447428092Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.447428092Z",
+      "command": {
+        "path": "pg_isready",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_isready",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T10:50:36.444571046Z",
+        "finished_at": "2026-08-12T10:50:36.447428092Z",
+        "duration_millis": 2,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_isready (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)\n",
+        "stdout_bytes": 56
+      },
+      "attributes": {
+        "components": "probe.pg_isready",
+        "operation": "version",
+        "tool": "pg_isready"
+      }
+    },
+    {
+      "id": "doctor:pg_amcheck:4:2026-08-12T10:50:36.450435036Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.450435036Z",
+      "command": {
+        "path": "pg_amcheck",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_amcheck",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T10:50:36.447488365Z",
+        "finished_at": "2026-08-12T10:50:36.450435036Z",
+        "duration_millis": 2,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_amcheck (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)\n",
+        "stdout_bytes": 56
+      },
+      "attributes": {
+        "components": "probe.structural_amcheck",
+        "operation": "version",
+        "tool": "pg_amcheck"
+      }
+    },
+    {
+      "id": "doctor:pg_dump:5:2026-08-12T10:50:36.453752851Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T10:50:36.453752851Z",
+      "command": {
+        "path": "pg_dump",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_dump",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T10:50:36.450477435Z",
+        "finished_at": "2026-08-12T10:50:36.453752851Z",
+        "duration_millis": 3,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_dump (PostgreSQL) 15.18 (Debian 15.18-1.pgdg13+1)\n",
+        "stdout_bytes": 53
+      },
+      "attributes": {
+        "components": "probe.schema_dump",
+        "operation": "version",
+        "tool": "pg_dump"
+      }
+    },
+    {
+      "id": "wal-g:backup-list:2026-08-12T10:50:36.48395788Z",
+      "kind": "command",
+      "source": "wal-g",
+      "collected_at": "2026-08-12T10:50:36.48395788Z",
+      "command": {
+        "path": "/validation/wal-g-kill-wrapper",
+        "resolved_path": "/validation/wal-g-kill-wrapper",
+        "args": [
+          "backup-list",
+          "--detail",
+          "--json"
+        ],
+        "env": {
+          "WALG_COMPRESSION_METHOD": "lz4",
+          "WALG_FILE_PREFIX": "/validation/repository"
+        },
+        "started_at": "2026-08-12T10:50:36.456086615Z",
+        "finished_at": "2026-08-12T10:50:36.48395788Z",
+        "duration_millis": 27,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "[{\"backup_name\":\"base_000000010000000000000002\",\"time\":\"2026-08-12T10:50:30.904774788Z\",\"wal_file_name\":\"000000010000000000000002\",\"storage_name\":\"default\",\"start_time\":\"2026-08-12T10:50:30.712435Z\",\"finish_time\":\"2026-08-12T10:50:30.900426Z\",\"date_fmt\":\"%Y-%m-%dT%H:%M:%S.%fZ\",\"hostname\":\"4a7f3b5ebe4e\",\"data_dir\":\"/validation/source-data\",\"pg_version\":150018,\"start_lsn\":33554472,\"finish_lsn\":33554688,\"is_permanent\":false,\"system_identifier\":7673095783745576999,\"uncompressed_size\":23338378,\"compressed_size\":4358520}]\n",
+        "stdout_bytes": 522,
+        "stderr": "INFO: 2026/08/12 10:50:36.481654 List backups from storages: [default]\n",
+        "stderr_bytes": 71
+      },
+      "attributes": {
+        "operation": "backup-list"
+      }
+    },
+    {
+      "id": "wal-g:wal-verify:2026-08-12T10:50:36.517175887Z",
+      "kind": "command",
+      "source": "wal-g",
+      "collected_at": "2026-08-12T10:50:36.517175887Z",
+      "command": {
+        "path": "/validation/wal-g-kill-wrapper",
+        "resolved_path": "/validation/wal-g-kill-wrapper",
+        "args": [
+          "wal-verify",
+          "--json",
+          "--backup-name",
+          "base_000000010000000000000002",
+          "--timeline",
+          "1",
+          "--lsn",
+          "0/2000100",
+          "integrity"
+        ],
+        "env": {
+          "WALG_COMPRESSION_METHOD": "lz4",
+          "WALG_FILE_PREFIX": "/validation/repository"
+        },
+        "started_at": "2026-08-12T10:50:36.488760222Z",
+        "finished_at": "2026-08-12T10:50:36.517175887Z",
+        "duration_millis": 28,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"integrity\":{\"status\":\"OK\",\"details\":null}}",
+        "stdout_bytes": 44,
+        "stderr": "INFO: 2026/08/12 10:50:36.515112 Building check runner: integrity\nINFO: 2026/08/12 10:50:36.515404 Detected correct backup with specified name: base_000000010000000000000002\nINFO: 2026/08/12 10:50:36.515422 Running the check: integrity\n",
+        "stderr_bytes": 236
+      },
+      "attributes": {
+        "operation": "wal-verify"
+      }
+    },
+    {
+      "id": "wal-g:restore-plan:2026-08-12T10:50:36.519622893Z",
+      "kind": "plan",
+      "source": "wal-g",
+      "collected_at": "2026-08-12T10:50:36.519622893Z",
+      "attributes": {
+        "operation": "restore-plan"
+      }
+    },
+    {
+      "id": "local:execute:wal-g-backup-fetch:2026-08-12T10:50:36.622180085Z",
+      "kind": "command",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:36.622180085Z",
+      "command": {
+        "path": "/validation/wal-g-kill-wrapper",
+        "resolved_path": "/validation/wal-g-kill-wrapper",
+        "args": [
+          "backup-fetch",
+          "/validation/work/restore/data",
+          "base_000000010000000000000002"
+        ],
+        "env": {
+          "WALG_COMPRESSION_METHOD": "lz4",
+          "WALG_FILE_PREFIX": "/validation/repository"
+        },
+        "work_dir": "/validation/work/restore",
+        "started_at": "2026-08-12T10:50:36.527737432Z",
+        "finished_at": "2026-08-12T10:50:36.622180085Z",
+        "duration_millis": 94,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stderr": "INFO: 2026/08/12 10:50:36.551289 Selecting the backup with name base_000000010000000000000002...\nINFO: 2026/08/12 10:50:36.551433 Backup to fetch will be searched in storages: [default]\nINFO: 2026/08/12 10:50:36.618996 Finished extraction of part_001.tar.lz4\nINFO: 2026/08/12 10:50:36.619585 Finished extraction of pg_control.tar.lz4\nINFO: 2026/08/12 10:50:36.619835 Finished extraction of backup_label.tar.lz4\nINFO: 2026/08/12 10:50:36.619845 \nBackup extraction complete.\n",
+        "stderr_bytes": 473
+      },
+      "attributes": {
+        "operation": "execute:wal-g-backup-fetch"
+      }
+    },
+    {
+      "id": "local:file-write:2026-08-12T10:50:36.625783765Z",
+      "kind": "file",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:36.625783765Z",
+      "attributes": {
+        "append": "true",
+        "bytes": "76",
+        "mode": "0600",
+        "operation": "file-write",
+        "path": "/validation/work/restore/data/postgresql.auto.conf",
+        "step": "wal-g-recovery-config"
+      }
+    },
+    {
+      "id": "local:file-write:2026-08-12T10:50:36.626065429Z",
+      "kind": "file",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:36.626065429Z",
+      "attributes": {
+        "bytes": "0",
+        "mode": "0600",
+        "operation": "file-write",
+        "path": "/validation/work/restore/data/recovery.signal",
+        "step": "wal-g-recovery-config"
+      }
+    },
+    {
+      "id": "local:postgres-start:2026-08-12T10:50:36.63128847Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:36.63128847Z",
+      "attributes": {
+        "archive_mode": "off",
+        "binary": "postgres",
+        "data_directory": "/validation/work/restore/data",
+        "host": "127.0.0.1",
+        "log_path": "/validation/work/restore/postgres.log",
+        "operation": "postgres-start",
+        "pid": "690",
+        "port": "55432",
+        "startup_status": "ready",
+        "startup_wait_millis": "351"
+      }
+    },
+    {
+      "id": "recovery-target:observe:2026-08-12T10:50:37.527477072Z",
+      "kind": "command",
+      "source": "postgres-recovery",
+      "collected_at": "2026-08-12T10:50:37.527477072Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/15/bin/psql",
+        "args": [
+          "-X",
+          "-A",
+          "-t",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-d",
+          "[REDACTED]",
+          "-c",
+          "WITH recovery_state AS MATERIALIZED (\n  SELECT pg_is_in_recovery() AS in_recovery\n)\nSELECT json_build_object(\n  'schema_version', 'pgdrill.recovery-observation/v2',\n  'in_recovery', in_recovery,\n  'replay_paused', CASE\n    WHEN in_recovery THEN pg_is_wal_replay_paused()\n    ELSE false\n  END,\n  'replay_pause_state', CASE\n    WHEN in_recovery THEN pg_get_wal_replay_pause_state()\n    ELSE 'not paused'\n  END,\n  'recovery_target', current_setting('recovery_target', true),\n  'recovery_target_time', current_setting('recovery_target_time', true),\n  'recovery_target_lsn', current_setting('recovery_target_lsn', true),\n  'recovery_target_xid', current_setting('recovery_target_xid', true),\n  'recovery_target_name', current_setting('recovery_target_name', true),\n  'recovery_target_timeline', current_setting('recovery_target_timeline', true),\n  'recovery_target_inclusive', current_setting('recovery_target_inclusive', true),\n  'recovery_target_action', current_setting('recovery_target_action', true)\n)::text\nFROM recovery_state;"
+        ],
+        "started_at": "2026-08-12T10:50:37.519042628Z",
+        "finished_at": "2026-08-12T10:50:37.527477072Z",
+        "duration_millis": 8,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"schema_version\" : \"pgdrill.recovery-observation/v2\", \"in_recovery\" : false, \"replay_paused\" : false, \"replay_pause_state\" : \"not paused\", \"recovery_target\" : \"\", \"recovery_target_time\" : \"\", \"recovery_target_lsn\" : \"\", \"recovery_target_xid\" : \"\", \"recovery_target_name\" : \"\", \"recovery_target_timeline\" : \"latest\", \"recovery_target_inclusive\" : \"on\", \"recovery_target_action\" : \"pause\"}\n",
+        "stdout_bytes": 389
+      },
+      "attributes": {
+        "operation": "observe-recovery-target"
+      }
+    },
+    {
+      "id": "pg_isready:attempt:1:2026-08-12T10:50:37.53351826Z",
+      "kind": "command",
+      "source": "pg_isready",
+      "collected_at": "2026-08-12T10:50:37.53351826Z",
+      "command": {
+        "path": "pg_isready",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_isready",
+        "args": [
+          "-d",
+          "[REDACTED]",
+          "-t",
+          "3"
+        ],
+        "started_at": "2026-08-12T10:50:37.527707312Z",
+        "finished_at": "2026-08-12T10:50:37.53351826Z",
+        "duration_millis": 5,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "127.0.0.1:55432 - accepting connections\n",
+        "stdout_bytes": 40
+      },
+      "attributes": {
+        "attempt": "1",
+        "operation": "run",
+        "probe_name": "pg_isready"
+      }
+    },
+    {
+      "id": "sql:run:2026-08-12T10:50:37.540707763Z",
+      "kind": "command",
+      "source": "sql",
+      "collected_at": "2026-08-12T10:50:37.540707763Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/15/bin/psql",
+        "args": [
+          "-X",
+          "-q",
+          "-A",
+          "-t",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-d",
+          "[REDACTED]",
+          "-c",
+          "select count(*) = 102 and bool_or(payload = 'post-backup-wal-sentinel') from public.pgdrill_integration_probe"
+        ],
+        "started_at": "2026-08-12T10:50:37.533676215Z",
+        "finished_at": "2026-08-12T10:50:37.540707763Z",
+        "duration_millis": 7,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout_bytes": 2
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "post_backup_wal_replayed",
+        "stdout_policy": "assertion_value_not_retained"
+      }
+    },
+    {
+      "id": "pg_amcheck:run:2026-08-12T10:50:37.620134829Z",
+      "kind": "command",
+      "source": "amcheck",
+      "collected_at": "2026-08-12T10:50:37.620134829Z",
+      "command": {
+        "path": "pg_amcheck",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_amcheck",
+        "args": [
+          "[REDACTED]",
+          "--on-error-stop"
+        ],
+        "started_at": "2026-08-12T10:50:37.540803412Z",
+        "finished_at": "2026-08-12T10:50:37.620134829Z",
+        "duration_millis": 79,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "structural_amcheck"
+      }
+    },
+    {
+      "id": "pg_dump:run:2026-08-12T10:50:37.67142047Z",
+      "kind": "command",
+      "source": "pg_dump",
+      "collected_at": "2026-08-12T10:50:37.67142047Z",
+      "command": {
+        "path": "pg_dump",
+        "resolved_path": "/usr/lib/postgresql/15/bin/pg_dump",
+        "args": [
+          "--dbname",
+          "[REDACTED]",
+          "--file",
+          "/dev/null",
+          "--no-owner",
+          "--no-privileges",
+          "--schema-only"
+        ],
+        "started_at": "2026-08-12T10:50:37.620307882Z",
+        "finished_at": "2026-08-12T10:50:37.67142047Z",
+        "duration_millis": 51,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "schema_dump"
+      }
+    },
+    {
+      "id": "local:postgres-stop:2026-08-12T10:50:37.684820771Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:37.684820771Z",
+      "attributes": {
+        "exit_error": "",
+        "log_path": "/validation/work/restore/postgres.log",
+        "operation": "postgres-stop",
+        "pid": "690",
+        "port": "55432",
+        "postgres_shutdown": "terminated"
+      }
+    },
+    {
+      "id": "local:destroy:2026-08-12T10:50:37.703860729Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T10:50:37.703860729Z",
+      "attributes": {
+        "cleanup": "removed",
+        "operation": "destroy",
+        "work_dir": "/validation/work/restore"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:eceebfb8db22f8c4400cb89adbe31ad40f6fe1f2c24455de092f991883cb9c5b",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T105036Z",
+          "attempt_id": "attempt-2",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "target_preparation",
+        "kind": "target_prepare",
+        "name": "prepare-target",
+        "ordinal": 0
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T10:50:36.522006641Z",
+      "updated_at": "2026-08-12T10:50:36.523857095Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:a5d3f3c062eaa14fdc33b0bb12b1275c20c0e918ba0e2d6e191b7284e6ceec93",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T105036Z",
+          "attempt_id": "attempt-2",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "wal-g-backup-fetch",
+        "ordinal": 1
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T10:50:36.526934941Z",
+      "updated_at": "2026-08-12T10:50:36.622475177Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:531a56b67a8f25d46e74ffa21c4eeb50a8a3b9ef74ff2c321d7afe9b8cf5843f",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T105036Z",
+          "attempt_id": "attempt-2",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "wal-g-recovery-config",
+        "ordinal": 2
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T10:50:36.624587515Z",
+      "updated_at": "2026-08-12T10:50:36.626188559Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:87dc164094e37d63368a4d9c1454a03cf8e29a7fe8e32f053ea309c3ed7ca387",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T105036Z",
+          "attempt_id": "attempt-2",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "postgres_start",
+        "kind": "postgres_start",
+        "name": "start-postgres",
+        "ordinal": 3
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T10:50:36.630024797Z",
+      "updated_at": "2026-08-12T10:50:36.982967764Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:29a599844f11da6460aa090ad138ac9c8e89fbbfe6246425aa1292076666bcdb",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T105036Z",
+          "attempt_id": "attempt-2",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "target_cleanup",
+        "kind": "target_cleanup",
+        "name": "cleanup-target",
+        "ordinal": 4
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T10:50:37.67465538Z",
+      "updated_at": "2026-08-12T10:50:37.703862142Z"
+    }
+  ],
+  "policy_evaluation": {
+    "schema_version": "pgdrill.recovery-policy-evaluation/v1",
+    "evaluated_at": "2026-08-12T10:50:37.70755456Z",
+    "recovery_proven_at": "2026-08-12T10:50:37.671549512Z",
+    "verdicts": [
+      {
+        "assertion": "rto",
+        "required": true,
+        "status": "passed",
+        "basis": "drill_start_to_recovery_proof",
+        "limit_millis": 300000,
+        "observed_millis": 1271,
+        "message": "recovery proof completed within the maximum RTO"
+      },
+      {
+        "assertion": "rpo",
+        "required": true,
+        "status": "passed",
+        "basis": "backup_finish_lower_bound",
+        "limit_millis": 600000,
+        "observed_millis": 5499,
+        "message": "selected backup finish proves a recoverable point within the maximum RPO"
+      },
+      {
+        "assertion": "backup_age",
+        "required": true,
+        "status": "passed",
+        "basis": "drill_start_to_backup_finish",
+        "limit_millis": 600000,
+        "observed_millis": 5499,
+        "message": "selected backup is within the maximum backup age"
+      },
+      {
+        "assertion": "recovery_target",
+        "required": true,
+        "status": "passed",
+        "basis": "post_restore_probes",
+        "satisfied": true,
+        "message": "PostgreSQL started and all required post-restore probes passed after applying the requested target"
+      },
+      {
+        "assertion": "cleanup",
+        "required": true,
+        "status": "passed",
+        "basis": "target_cleanup_checkpoint",
+        "satisfied": true,
+        "message": "owned target cleanup completed successfully"
+      }
+    ]
+  }
+}

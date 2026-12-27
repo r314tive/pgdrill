@@ -1,0 +1,6 @@
+# /etc/cron.d/pgdrill-cluster-a; choose cron OR the systemd timer.
+# Requires the reviewed systemd service; cron only triggers it.
+# Uses the cron host's timezone, not the timer's explicit UTC calendar.
+SHELL=/bin/sh
+PATH=/usr/bin:/bin
+0 2 * * 0 root /usr/bin/systemctl start pgdrill-cluster-a.service

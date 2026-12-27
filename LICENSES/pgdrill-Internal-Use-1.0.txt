@@ -1,0 +1,77 @@
+pgdrill Internal Use License 1.0
+
+Copyright 2026 Ilmar Yunusov
+
+1. Scope
+
+"Software" means the pgdrill source, executable files and documentation
+made available under this license, including modified versions of that
+material. "You" means an individual acting for themselves or the legal
+entity on whose behalf the rights are exercised. Each entity must have
+its own rights to use the Software.
+
+2. Internal use
+
+Subject to these terms, the copyright holder grants you a worldwide,
+non-exclusive, royalty-free license to use, study, copy, build, install,
+run and modify the Software for your own purposes or your organization's
+internal operations. This includes personal use, research and all business
+environments, including commercial production, without limits on duration,
+installations, databases or runs.
+
+Your personnel may exercise these rights on your behalf within your
+organization. You may use the Software to check your own infrastructure
+even when it supports products or services you sell. You may share the
+results of those internal checks with others, including your auditors,
+regulators and customers. This license does not give the copyright holder
+any rights to your data or reports.
+
+3. Sharing copies
+
+You may share source and binary copies, including forks and modified
+versions, free of charge under these same terms. Include this license,
+the accompanying NOTICE and applicable third-party notices, preserve
+copyright notices, and clearly identify your changes. Recipients receive
+their rights directly under this license. You may not imply that the
+copyright holder endorses your version.
+
+4. Resale and services for others
+
+Unless you have separate written permission from the copyright holder,
+you may not, directly or through an intermediary:
+
+(a) sell, rent, sublicense for a fee, or otherwise supply the Software or
+    access to it for consideration, including as part of a paid bundle,
+    subscription, appliance or other product; or
+
+(b) use the Software to perform work for a client or other third party,
+    whether paid or free. This includes providing hosted access, managed
+    recovery testing, consulting, customer audits, and checking someone
+    else's backups or delivering the results of those checks as a service.
+    This restriction applies even if the client never receives a copy or
+    accesses the Software.
+
+Operating your own systems as described in section 2 and sharing copies
+as described in section 3 are not services for others under this section.
+
+5. Other rights and termination
+
+Third-party components remain subject to their own terms. This license
+does not change rights under an earlier license, restrict rights you have
+under applicable law without a license, or grant trademark rights. All
+rights not expressly granted are reserved.
+
+If you violate these terms your rights under this license terminate.
+They are automatically reinstated if you cease the violation and remedy
+its effects within 30 days of first learning of it. Termination does not
+affect recipients who comply with this license.
+
+6. Disclaimer
+
+To the extent permitted by applicable law, the Software is provided
+"as is", without warranties of any kind, express or implied, including
+merchantability, fitness for a particular purpose and non-infringement.
+To the extent permitted by applicable law, the copyright holder is not
+liable for any claim, damages or other liability arising from the Software
+or its use, including data loss, downtime or lost profits, whether in
+contract, tort or otherwise.

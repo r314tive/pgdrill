@@ -1,0 +1,10 @@
+pgdrill=pgdrill v0.3.0-alpha.15 (86edac84934de470e71234dde2390359099c82cf, 2026-08-12T02:54:31Z)
+pgbackrest=pgBackRest 2.59.0
+postgresql=postgres (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)
+latest_recovery_source_rows=101
+timestamp_recovery_target=2026-08-12T02:55:09.71792Z
+source_rows_after_target=102
+backup_label=20260812-025508F
+sentinel_wal=000000010000000000000004
+post_target_wal=000000010000000000000007
+[{"archive":[{"database":{"id":1,"repo-key":1},"id":"18-1","max":"000000010000000000000009","min":"000000010000000000000001"}],"backup":[{"archive":{"start":"000000010000000000000003","stop":"000000010000000000000003"},"backrest":{"format":5,"version":"2.59.0"},"database":{"id":1,"repo-key":1},"error":false,"info":{"delta":23759582,"repository":{"delta":3080964,"size":3080964},"size":23759582},"label":"20260812-025508F","lsn":{"start":"0/3000028","stop":"0/3000120"},"prior":null,"reference":null,"timestamp":{"start":1786503308,"stop":1786503309},"type":"full"}],"cipher":"none","db":[{"id":1,"repo-key":1,"system-id":7672973281041977374,"version":"18"}],"name":"integration","repo":[{"cipher":"none","key":1,"status":{"code":0,"message":"ok"}}],"status":{"code":0,"lock":{"backup":{"held":false},"restore":{"held":false}},"message":"ok"}}]

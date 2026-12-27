@@ -1,0 +1,44 @@
+pgdrill=pgdrill v0.3.0-alpha.15 (86edac84934de470e71234dde2390359099c82cf, 2026-08-12T02:54:31Z)
+pg_probackup=pg_probackup 2.5.15 (PostgreSQL 17.10)
+postgresql=postgres (PostgreSQL) 17.10
+latest_recovery_source_rows=101
+timestamp_recovery_target=2026-08-12T02:57:02Z
+source_rows_after_target=102
+backup_id=TJMYUQ
+sentinel_wal=000000010000000000000003
+post_target_wal=000000010000000000000004
+[
+    {
+        "instance": "integration",
+        "backups": [
+            {
+                "id": "TJMYUQ",
+                "backup-mode": "FULL",
+                "wal": "STREAM",
+                "compress-alg": "zlib",
+                "compress-level": 1,
+                "from-replica": "false",
+                "block-size": 8192,
+                "xlog-block-size": 8192,
+                "checksum-version": 1,
+                "program-version": "2.5.15",
+                "server-version": "17",
+                "current-tli": 1,
+                "parent-tli": 0,
+                "start-lsn": "0/2000028",
+                "stop-lsn": "0/2000188",
+                "start-time": "2026-08-12 02:56:50+00",
+                "end-time": "2026-08-12 02:57:00+00",
+                "recovery-xid": 741,
+                "recovery-time": "2026-08-12 02:56:51+00",
+                "data-bytes": 7737909,
+                "wal-bytes": 16777216,
+                "uncompressed-bytes": 22553702,
+                "pgdata-bytes": 22553426,
+                "primary_conninfo": "user=postgres channel_binding=disable host=/validation/source-socket port=55431 sslmode=disable sslnegotiation=postgres sslcompression=0 sslcertmode=disable sslsni=1 ssl_min_protocol_version=TLSv1.2 gssencmode=disable krbsrvname=postgres gssdelegation=0 target_session_attrs=any load_balance_hosts=disable",
+                "status": "OK",
+                "content-crc": 2203663585
+            }
+        ]
+    }
+]

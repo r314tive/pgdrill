@@ -1,0 +1,10 @@
+[Unit]
+Description=Run pgdrill for cluster-a weekly
+
+[Timer]
+OnCalendar=Sun *-*-* 02:00:00 UTC
+Persistent=true
+RandomizedDelaySec=15m
+
+[Install]
+WantedBy=timers.target

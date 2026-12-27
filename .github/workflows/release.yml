@@ -1,0 +1,381 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify tag and build artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: .go-version
+          cache-dependency-path: go.sum
+      - name: Validate annotated tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag
+          test "$(git rev-list -n 1 "$GITHUB_REF_NAME")" = "$(git rev-parse HEAD)"
+      - name: Resolve reproducible build metadata
+        id: release-metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            printf 'PGDRILL_COMMIT=%s\n' "$(git rev-parse HEAD)"
+            printf 'PGDRILL_DATE=%s\n' "$(git show -s --format=%cI HEAD)"
+          } >> "$GITHUB_ENV"
+          {
+            printf 'commit=%s\n' "$(git rev-parse HEAD)"
+            printf 'date=%s\n' "$(git show -s --format=%cI HEAD)"
+            printf 'epoch=%s\n' "$(git show -s --format=%ct HEAD)"
+            printf 'version-name=%s\n' "${GITHUB_REF_NAME#v}"
+          } >> "$GITHUB_OUTPUT"
+      - name: Run release-grade checks
+        run: >-
+          make -s release-check
+          VERSION="$GITHUB_REF_NAME"
+          RELEASE_COMMIT="$PGDRILL_COMMIT"
+          RELEASE_DATE="$PGDRILL_DATE"
+      - name: Extract changelog release notes
+        run: make -s release-notes VERSION="$GITHUB_REF_NAME"
+      - name: Verify checksums and native archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          (
+            cd dist
+            sha256sum -c "pgdrill_${version}_checksums.txt"
+          )
+          mkdir -p dist/verify
+          tar -xzf "dist/pgdrill_${version}_linux_amd64.tar.gz" -C dist/verify
+          "dist/verify/pgdrill_${version}_linux_amd64/pgdrill" version |
+            grep -F "pgdrill $GITHUB_REF_NAME ($PGDRILL_COMMIT,"
+      - name: Set up OCI verification Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+        with:
+          version: v0.37.0
+          driver-opts: image=moby/buildkit@sha256:28a898719c18a33f4e8000685287fa36fd0dd9560c6440227d3a732d79bb41d8
+      - name: Verify release OCI layout
+        run: >-
+          make -s container-check
+          VERSION="$GITHUB_REF_NAME"
+          RELEASE_COMMIT="$PGDRILL_COMMIT"
+          RELEASE_DATE="$PGDRILL_DATE"
+          RELEASE_EPOCH="${{ steps.release-metadata.outputs.epoch }}"
+      - name: Install pinned Syft
+        id: syft
+        uses: anchore/sbom-action/download-syft@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          syft-version: v1.49.0
+      - name: Generate release SPDX SBOM
+        shell: bash
+        env:
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          VERSION_NAME: ${{ steps.release-metadata.outputs.version-name }}
+        run: |
+          set -euo pipefail
+          root="dist/sbom-root"
+          mkdir -p "$root"
+          for archive in dist/pgdrill_"${VERSION_NAME}"_*.tar.gz; do
+            tar -xzf "$archive" -C "$root"
+          done
+          "$SYFT" scan "dir:$root" \
+            --source-name pgdrill-release \
+            --source-version "$GITHUB_REF_NAME" \
+            --source-supplier r314tive \
+            -o "spdx-json=dist/pgdrill_${VERSION_NAME}_sbom.spdx.json"
+          jq -e --arg version "$GITHUB_REF_NAME" '
+            .spdxVersion == "SPDX-2.3" and
+            (.packages | type == "array") and
+            (.packages | length > 0) and
+            any(
+              .packages[];
+              .name == "pgdrill-release" and
+              .versionInfo == $version and
+              .supplier == "Organization: r314tive"
+            )
+          ' "dist/pgdrill_${VERSION_NAME}_sbom.spdx.json" >/dev/null
+          rm -rf "$root"
+      - name: Install pinned Cosign for release metadata
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.1.3
+      - name: Sign and verify release metadata
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.release-metadata.outputs.version-name }}
+        run: |
+          set -euo pipefail
+          identity="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF"
+          issuer="https://token.actions.githubusercontent.com"
+          subjects=(
+            "dist/pgdrill_${VERSION_NAME}_checksums.txt"
+            "dist/pgdrill_${VERSION_NAME}_sbom.spdx.json"
+          )
+          bundles=(
+            "dist/pgdrill_${VERSION_NAME}_checksums.sigstore.json"
+            "dist/pgdrill_${VERSION_NAME}_sbom.sigstore.json"
+          )
+          for index in "${!subjects[@]}"; do
+            subject="${subjects[$index]}"
+            bundle="${bundles[$index]}"
+            cosign sign-blob \
+              --new-bundle-format=true \
+              --yes \
+              --bundle "$bundle" \
+              "$subject" >/dev/null
+            cosign verify-blob \
+              --new-bundle-format=true \
+              --bundle "$bundle" \
+              --certificate-identity "$identity" \
+              --certificate-oidc-issuer "$issuer" \
+              --certificate-github-workflow-repository "$GITHUB_REPOSITORY" \
+              --certificate-github-workflow-ref "$GITHUB_REF" \
+              --certificate-github-workflow-sha "$PGDRILL_COMMIT" \
+              --certificate-github-workflow-trigger push \
+              "$subject" >/dev/null
+          done
+      - name: Upload verified release bundle
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: pgdrill-${{ github.ref_name }}
+          path: |
+            dist/*.tar.gz
+            dist/*_checksums.txt
+            dist/*_sbom.spdx.json
+            dist/*.sigstore.json
+            dist/RELEASE_NOTES.md
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  image:
+    name: Publish and verify OCI image
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    env:
+      REGISTRY: ghcr.io
+      IMAGE_NAME: ${{ github.repository }}
+      SBOM_GENERATOR: docker.io/docker/buildkit-syft-scanner@sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68
+      DOCKER_BUILD_RECORD_UPLOAD: "false"
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download verified release bundle
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: pgdrill-${{ github.ref_name }}
+          path: dist
+      - name: Revalidate tag and release archives
+        id: image-metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag
+          test "$(git rev-list -n 1 "$GITHUB_REF_NAME")" = "$(git rev-parse HEAD)"
+          version_name="${GITHUB_REF_NAME#v}"
+          (
+            cd dist
+            sha256sum -c "pgdrill_${version_name}_checksums.txt"
+          )
+          {
+            printf 'commit=%s\n' "$(git rev-parse HEAD)"
+            printf 'date=%s\n' "$(git show -s --format=%cI HEAD)"
+            printf 'epoch=%s\n' "$(git show -s --format=%ct HEAD)"
+            printf 'version-name=%s\n' "$version_name"
+          } >> "$GITHUB_OUTPUT"
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+        with:
+          version: v0.37.0
+          driver-opts: image=moby/buildkit@sha256:28a898719c18a33f4e8000685287fa36fd0dd9560c6440227d3a732d79bb41d8
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push multi-architecture image
+        id: image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: dist
+          file: packaging/container/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            ARCHIVE_VERSION=${{ steps.image-metadata.outputs.version-name }}
+            VERSION=${{ github.ref_name }}
+            COMMIT=${{ steps.image-metadata.outputs.commit }}
+            CREATED=${{ steps.image-metadata.outputs.date }}
+            SOURCE_DATE_EPOCH=${{ steps.image-metadata.outputs.epoch }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.ref_name }}
+          pull: true
+          push: true
+          provenance: >-
+            mode=max,builder-id=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          attests: type=sbom,generator=${{ env.SBOM_GENERATOR }}
+      - name: Install pinned Cosign for image identity
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.1.3
+      - name: Sign and verify image identity
+        shell: bash
+        env:
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
+          VERSION_NAME: ${{ steps.image-metadata.outputs.version-name }}
+          COMMIT: ${{ steps.image-metadata.outputs.commit }}
+        run: |
+          set -euo pipefail
+          image="$REGISTRY/$IMAGE_NAME"
+          bundle="dist/pgdrill_${VERSION_NAME}_image.sigstore.json"
+          identity="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF"
+          issuer="https://token.actions.githubusercontent.com"
+          cosign sign \
+            --new-bundle-format=true \
+            --yes \
+            --bundle "$bundle" \
+            "$image@$IMAGE_DIGEST" >/dev/null
+          verified=false
+          for attempt in 1 2 3 4 5 6; do
+            if cosign verify \
+              --new-bundle-format=true \
+              --certificate-identity "$identity" \
+              --certificate-oidc-issuer "$issuer" \
+              --certificate-github-workflow-repository "$GITHUB_REPOSITORY" \
+              --certificate-github-workflow-ref "$GITHUB_REF" \
+              --certificate-github-workflow-sha "$COMMIT" \
+              --certificate-github-workflow-trigger push \
+              "$image@$IMAGE_DIGEST" >/dev/null; then
+              verified=true
+              break
+            fi
+            if [[ "$attempt" -lt 6 ]]; then
+              sleep $((attempt * 2))
+            fi
+          done
+          test "$verified" = true
+          docker buildx imagetools inspect "$image@$IMAGE_DIGEST" \
+            --format '{{json .Manifest}}' > \
+            "dist/pgdrill_${VERSION_NAME}_image-manifest.json"
+          jq -e '
+            [
+              .manifests[]
+              | select(
+                  .platform.os == "linux" and
+                  (
+                    .platform.architecture == "amd64" or
+                    .platform.architecture == "arm64"
+                  )
+                )
+              | "\(.platform.os)/\(.platform.architecture)"
+            ]
+            | sort == ["linux/amd64", "linux/arm64"]
+          ' "dist/pgdrill_${VERSION_NAME}_image-manifest.json" >/dev/null
+          docker run --rm --platform linux/amd64 \
+            "$image@$IMAGE_DIGEST" version |
+            grep -F "pgdrill $GITHUB_REF_NAME ($COMMIT,"
+          docker logout "$REGISTRY"
+          source_config="${DOCKER_CONFIG:-$HOME/.docker}"
+          anonymous_config="$(mktemp -d)"
+          trap 'rm -rf "$anonymous_config"' EXIT
+          if [[ -d "$source_config/cli-plugins" ]]; then
+            ln -s "$source_config/cli-plugins" "$anonymous_config/cli-plugins"
+          fi
+          DOCKER_CONFIG="$anonymous_config" \
+            docker buildx imagetools inspect "$image@$IMAGE_DIGEST" >/dev/null
+          {
+            printf 'image=%s\n' "$image"
+            printf 'tag=%s\n' "$GITHUB_REF_NAME"
+            printf 'digest=%s\n' "$IMAGE_DIGEST"
+            printf 'platforms=linux/amd64,linux/arm64\n'
+            printf 'source_commit=%s\n' "$COMMIT"
+            printf 'runtime_base=%s\n' \
+              'docker.io/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818'
+          } > "dist/pgdrill_${VERSION_NAME}_image.txt"
+      - name: Upload verified image metadata
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: pgdrill-${{ github.ref_name }}-image
+          path: |
+            dist/*_image.txt
+            dist/*_image-manifest.json
+            dist/*_image.sigstore.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs:
+      - build
+      - image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified release bundle
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: pgdrill-${{ github.ref_name }}
+          path: dist
+      - name: Download verified image metadata
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: pgdrill-${{ github.ref_name }}-image
+          path: dist
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          assets=(
+            dist/*.tar.gz
+            dist/*_checksums.txt
+            dist/*_sbom.spdx.json
+            dist/*.sigstore.json
+            dist/*_image.txt
+            dist/*_image-manifest.json
+          )
+          release_flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            release_flags+=(--prerelease --latest=false)
+          fi
+          gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+            --verify-tag \
+            --fail-on-no-commits \
+            --title "pgdrill $GITHUB_REF_NAME" \
+            --notes-file dist/RELEASE_NOTES.md \
+            "${release_flags[@]}"

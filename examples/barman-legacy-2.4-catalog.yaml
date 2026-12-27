@@ -1,0 +1,30 @@
+# Read-only Barman 2.4 catalog template.
+#
+# This configuration is intentionally limited to:
+#
+#   pgdrill catalog list -f barman-legacy-2.4-catalog.yaml -format json
+#
+# It is not a managed restore configuration. `pgdrill run` rejects the
+# recovery-only profile before target preparation. Use the separate
+# `pgdrill barman legacy-handoff` command after an operator-owned recovery has
+# written .barman-recover.info.
+cluster:
+  name: legacy-barman-example
+
+provider:
+  type: barman
+  binary: /usr/bin/barman
+  config_path: /etc/barman.conf
+  server: replace-with-barman-server-name
+  barman_profile: legacy_2_4_recovery_only
+  # The Barman 2.4 text listing has no timezone. Set the timezone used by the
+  # Barman host when it printed completed backup timestamps.
+  barman_list_time_zone: UTC
+  timeout: 5m
+
+target:
+  # Required by the shared config shape. No target is prepared by catalog list.
+  type: local
+
+recovery:
+  target: latest

@@ -1,0 +1,3 @@
+# Public documentation build dependency. Transitive versions are recorded in
+# requirements-public-docs.lock after a reviewed setup refresh.
+mkdocs-material==9.7.7

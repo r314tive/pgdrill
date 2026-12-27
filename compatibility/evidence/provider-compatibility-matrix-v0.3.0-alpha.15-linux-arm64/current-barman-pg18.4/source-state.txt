@@ -1,0 +1,10 @@
+pgdrill=pgdrill v0.3.0-alpha.15 (86edac84934de470e71234dde2390359099c82cf, 2026-08-12T02:54:31Z)
+barman=3.19.1 Barman by EnterpriseDB (www.enterprisedb.com)
+postgresql=postgres (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)
+latest_recovery_source_rows=101
+timestamp_recovery_target=2026-08-12T02:55:00.617031Z
+source_rows_after_target=102
+backup_id=20260812T025458
+sentinel_wal=000000010000000000000004
+post_target_wal=000000010000000000000005
+{"integration": [{"backup_id": "20260812T025458", "backup_type": "rsync", "end_time": "Wed Aug 12 02:54:59 2026", "end_time_timestamp": "1786503299", "retention_status": "-", "size": "38.7 MiB", "size_bytes": 40536786, "status": "DONE", "wal_size": "32.0 MiB", "wal_size_bytes": 33554432}]}

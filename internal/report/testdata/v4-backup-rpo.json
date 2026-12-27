@@ -1,0 +1,473 @@
+{
+  "schema_version": "pgdrill.report/v4",
+  "pgdrill_version": "pgdrill v0.3.0-test (0123456789abcdef0123456789abcdef01234567, 2026-07-20T12:00:00Z)",
+  "id": "drill-valid",
+  "attempt_id": "attempt-1",
+  "spec_digest": "sha256:524ccae72d0d6bf02d9b12ad758ef3104f1bec306f37dfa87115f434cf8908ff",
+  "spec": {
+    "schema_version": "pgdrill.drill-spec/v1",
+    "mode": "native",
+    "cluster": "",
+    "source": {
+      "archive_digest": "sha256:4eb9cefb223ceae7059b6025e8f8bf8718a2ada085e86bdc43be61be1e66e779",
+      "ref": {
+        "id": "test-source",
+        "driver": "wal-g",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "provider": "wal-g"
+    },
+    "backup_selection": {
+      "type": "backup_id",
+      "backup_id": "wal-g:base_1"
+    },
+    "target": {
+      "ref": {
+        "id": "/var/lib/pgdrill/restore",
+        "driver": "local",
+        "revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "spec": {
+        "type": "local",
+        "work_dir": "/var/lib/pgdrill/restore"
+      }
+    },
+    "recovery_target": {
+      "type": "latest"
+    },
+    "policy": {
+      "maximum_rpo": "5m0s"
+    },
+    "probe_profile": {
+      "ref": {
+        "id": "test-probes",
+        "driver": "inline",
+        "revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "probes": [
+        {
+          "type": "sql",
+          "name": "select_1"
+        }
+      ]
+    }
+  },
+  "provider": "wal-g",
+  "backup": {
+    "system_identifier": "7667423550434684971",
+    "id": "wal-g:base_1",
+    "provider": "wal-g",
+    "provider_id": "base_1",
+    "kind": "full",
+    "status": "available",
+    "finished_at": "2026-07-20T11:58:00Z",
+    "wal_range": {}
+  },
+  "target": {
+    "type": "local",
+    "work_dir": "/var/lib/pgdrill/restore"
+  },
+  "recovery_target": {
+    "type": "latest"
+  },
+  "started_at": "2026-07-20T11:59:00Z",
+  "finished_at": "2026-07-20T12:00:00Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "select_1",
+      "probe": "sql",
+      "status": "passed",
+      "evidence_ids": [
+        "probe:select-1"
+      ],
+      "attributes": {
+        "probe_name": "select_1"
+      }
+    },
+    {
+      "name": "tool.wal-g",
+      "status": "passed",
+      "evidence_ids": [
+        "proof:provider-version"
+      ],
+      "attributes": {
+        "pgdrill.proof_role": "provider_version",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g",
+        "tool": "wal-g",
+        "version": "test 1.0.0"
+      }
+    },
+    {
+      "name": "catalog-validation",
+      "status": "passed",
+      "evidence_ids": [
+        "proof:catalog-validation"
+      ],
+      "attributes": {
+        "backup_provider_id": "base_1",
+        "check": "integrity",
+        "operation": "wal-verify",
+        "pgdrill.backup_id": "wal-g:base_1",
+        "pgdrill.proof_role": "catalog_validation",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g",
+        "scope": "selected_backup",
+        "wal_verify_status": "OK"
+      }
+    },
+    {
+      "name": "recovery-target-attainment",
+      "status": "passed",
+      "message": "test recovery proof",
+      "evidence_ids": [
+        "recovery-target:observe:2026-07-20T11:59:10Z"
+      ],
+      "attributes": {
+        "configured_recovery_target_action": "pause",
+        "proof_protocol": "pgdrill.recovery-observation/v2",
+        "recovery_state": "recovery_complete",
+        "recovery_target_inclusive": "default",
+        "recovery_target_timeline": "",
+        "recovery_target_type": "latest",
+        "recovery_target_value": ""
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "probe:select-1",
+      "kind": "check",
+      "source": "test",
+      "collected_at": "2026-07-20T11:59:20Z",
+      "attributes": {
+        "probe_name": "select_1",
+        "probe_type": "sql"
+      }
+    },
+    {
+      "id": "proof:build-identity",
+      "kind": "runtime",
+      "source": "pgdrill",
+      "collected_at": "2026-07-20T11:59:00Z",
+      "attributes": {
+        "operation": "build-identity",
+        "pgdrill.proof_role": "build_identity",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "version": "pgdrill v0.3.0-test (0123456789abcdef0123456789abcdef01234567, 2026-07-20T12:00:00Z)"
+      }
+    },
+    {
+      "id": "proof:provider-version",
+      "kind": "command",
+      "source": "wal-g",
+      "collected_at": "2026-07-20T11:59:00Z",
+      "command": {
+        "path": "/usr/local/bin/wal-g",
+        "resolved_path": "/usr/local/bin/wal-g",
+        "env": {
+          "WALG_FILE_PREFIX": "/archives/source-a"
+        },
+        "work_dir": "/var/lib/pgdrill",
+        "started_at": "2026-07-20T11:59:00Z",
+        "finished_at": "2026-07-20T11:59:00Z",
+        "duration_millis": 0,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "test 1.0.0\n",
+        "stdout_bytes": 11
+      },
+      "attributes": {
+        "operation": "version",
+        "pgdrill.proof_role": "provider_version",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g",
+        "tool": "wal-g",
+        "version": "test 1.0.0"
+      }
+    },
+    {
+      "id": "proof:backup-discovery",
+      "kind": "command",
+      "source": "wal-g",
+      "collected_at": "2026-07-20T11:59:00.5Z",
+      "command": {
+        "path": "/usr/local/bin/wal-g",
+        "resolved_path": "/usr/local/bin/wal-g",
+        "args": [
+          "backup-list",
+          "--detail",
+          "--json"
+        ],
+        "env": {
+          "WALG_FILE_PREFIX": "/archives/source-a"
+        },
+        "work_dir": "/var/lib/pgdrill",
+        "started_at": "2026-07-20T11:59:00Z",
+        "finished_at": "2026-07-20T11:59:00.5Z",
+        "duration_millis": 500,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "[{\"finish_time\":\"2026-07-20T11:58:00Z\",\"backup_name\":\"base_1\",\"system_identifier\":7667423550434684971}]",
+        "stdout_bytes": 103
+      },
+      "attributes": {
+        "operation": "backup-list",
+        "pgdrill.proof_role": "backup_discovery",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g"
+      }
+    },
+    {
+      "id": "proof:catalog-validation",
+      "kind": "command",
+      "source": "wal-g",
+      "collected_at": "2026-07-20T11:59:01Z",
+      "command": {
+        "path": "/usr/local/bin/wal-g",
+        "resolved_path": "/usr/local/bin/wal-g",
+        "args": [
+          "wal-verify",
+          "--json",
+          "--backup-name",
+          "base_1",
+          "integrity"
+        ],
+        "env": {
+          "WALG_FILE_PREFIX": "/archives/source-a"
+        },
+        "work_dir": "/var/lib/pgdrill",
+        "started_at": "2026-07-20T11:59:00.5Z",
+        "finished_at": "2026-07-20T11:59:01Z",
+        "duration_millis": 500,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"integrity\":{\"status\":\"OK\"}}",
+        "stdout_bytes": 29
+      },
+      "attributes": {
+        "backup_provider_id": "base_1",
+        "operation": "wal-verify",
+        "pgdrill.backup_id": "wal-g:base_1",
+        "pgdrill.proof_role": "catalog_validation",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g",
+        "scope": "selected_backup"
+      }
+    },
+    {
+      "id": "proof:restore-execution",
+      "kind": "command",
+      "source": "local",
+      "collected_at": "2026-07-20T11:59:04Z",
+      "command": {
+        "path": "/usr/local/bin/wal-g",
+        "resolved_path": "/usr/local/bin/wal-g",
+        "args": [
+          "backup-fetch",
+          "/var/lib/pgdrill/restore/data",
+          "base_1"
+        ],
+        "env": {
+          "WALG_FILE_PREFIX": "/archives/source-a"
+        },
+        "work_dir": "/var/lib/pgdrill",
+        "started_at": "2026-07-20T11:59:03Z",
+        "finished_at": "2026-07-20T11:59:04Z",
+        "duration_millis": 1000,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "execute:restore-backup",
+        "pgdrill.backup_id": "wal-g:base_1",
+        "pgdrill.operation": "restore-backup",
+        "pgdrill.proof_role": "restore_execution",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g"
+      }
+    },
+    {
+      "id": "proof:postgres-start",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-07-20T11:59:06Z",
+      "attributes": {
+        "archive_digest": "sha256:4eb9cefb223ceae7059b6025e8f8bf8718a2ada085e86bdc43be61be1e66e779",
+        "data_directory": "/var/lib/pgdrill/restore/data",
+        "operation": "postgres-start",
+        "pgdrill.backup_id": "wal-g:base_1",
+        "pgdrill.operation": "start-postgres",
+        "pgdrill.proof_role": "postgres_start",
+        "pgdrill.proof_schema": "pgdrill.assurance-proof/v1",
+        "pgdrill.provider": "wal-g",
+        "port": "15432"
+      }
+    },
+    {
+      "id": "recovery-target:observe:2026-07-20T11:59:10Z",
+      "kind": "command",
+      "source": "postgres-recovery",
+      "collected_at": "2026-07-20T11:59:10Z",
+      "command": {
+        "path": "psql",
+        "args": [
+          "-X",
+          "-A",
+          "-t",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-d",
+          "[REDACTED]",
+          "-c",
+          "WITH recovery_state AS MATERIALIZED (\n  SELECT pg_catalog.pg_is_in_recovery() AS in_recovery\n)\nSELECT pg_catalog.json_build_object(\n  'system_identifier', (SELECT system_identifier::text FROM pg_catalog.pg_control_system()),\n  'data_directory', pg_catalog.current_setting('data_directory'),\n  'port', pg_catalog.inet_server_port()::text,\n  'schema_version', 'pgdrill.recovery-observation/v2',\n  'in_recovery', in_recovery,\n  'replay_paused', CASE\n    WHEN in_recovery THEN pg_catalog.pg_is_wal_replay_paused()\n    ELSE false\n  END,\n  'replay_pause_state', CASE\n    WHEN in_recovery THEN pg_catalog.pg_get_wal_replay_pause_state()\n    ELSE 'not paused'\n  END,\n  'recovery_target', pg_catalog.current_setting('recovery_target', true),\n  'recovery_target_time', pg_catalog.current_setting('recovery_target_time', true),\n  'recovery_target_lsn', pg_catalog.current_setting('recovery_target_lsn', true),\n  'recovery_target_xid', pg_catalog.current_setting('recovery_target_xid', true),\n  'recovery_target_name', pg_catalog.current_setting('recovery_target_name', true),\n  'recovery_target_timeline', pg_catalog.current_setting('recovery_target_timeline', true),\n  'recovery_target_inclusive', pg_catalog.current_setting('recovery_target_inclusive', true),\n  'recovery_target_action', pg_catalog.current_setting('recovery_target_action', true)\n)::text\nFROM recovery_state;"
+        ],
+        "started_at": "2026-07-20T11:59:09Z",
+        "finished_at": "2026-07-20T11:59:10Z",
+        "duration_millis": 1000,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"system_identifier\":\"7667423550434684971\",\"data_directory\":\"/var/lib/pgdrill/restore/data\",\"port\":\"15432\",\"schema_version\":\"pgdrill.recovery-observation/v2\",\"in_recovery\":false,\"replay_paused\":false,\"replay_pause_state\":\"not paused\",\"recovery_target\":\"\",\"recovery_target_time\":\"\",\"recovery_target_lsn\":\"\",\"recovery_target_xid\":\"\",\"recovery_target_name\":\"\",\"recovery_target_timeline\":\"latest\",\"recovery_target_inclusive\":\"on\",\"recovery_target_action\":\"pause\"}",
+        "stdout_bytes": 459
+      },
+      "attributes": {
+        "operation": "observe-recovery-target"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:5d3b1c7ce447cf3503f5bbc334bb892c8eeafa78f861360f216d88dabf4416d6",
+        "identity": {
+          "run_id": "drill-valid",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:524ccae72d0d6bf02d9b12ad758ef3104f1bec306f37dfa87115f434cf8908ff"
+        },
+        "stage": "target_preparation",
+        "kind": "target_prepare",
+        "name": "prepare-target",
+        "ordinal": 0
+      },
+      "state": "succeeded",
+      "started_at": "2026-07-20T11:59:01Z",
+      "updated_at": "2026-07-20T11:59:02Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:b9325f9e932c023fbd29ee93bbbd25f96ccfeb050a71d864415914372aee90d5",
+        "identity": {
+          "run_id": "drill-valid",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:524ccae72d0d6bf02d9b12ad758ef3104f1bec306f37dfa87115f434cf8908ff"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "restore-backup",
+        "ordinal": 1
+      },
+      "state": "succeeded",
+      "started_at": "2026-07-20T11:59:03Z",
+      "updated_at": "2026-07-20T11:59:04Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:6a49279a67350e90a12597315a1b0dc1dc2140dd80061046fc342bae6c8d8580",
+        "identity": {
+          "run_id": "drill-valid",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:524ccae72d0d6bf02d9b12ad758ef3104f1bec306f37dfa87115f434cf8908ff"
+        },
+        "stage": "postgres_start",
+        "kind": "postgres_start",
+        "name": "start-postgres",
+        "ordinal": 2
+      },
+      "state": "succeeded",
+      "started_at": "2026-07-20T11:59:05Z",
+      "updated_at": "2026-07-20T11:59:06Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:33ed7267d6d93842f1a07db1325fbbcf7f6973822a34114880747d5c2e4fcac5",
+        "identity": {
+          "run_id": "drill-valid",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:524ccae72d0d6bf02d9b12ad758ef3104f1bec306f37dfa87115f434cf8908ff"
+        },
+        "stage": "target_cleanup",
+        "kind": "target_cleanup",
+        "name": "cleanup-target",
+        "ordinal": 3
+      },
+      "state": "succeeded",
+      "started_at": "2026-07-20T11:59:40Z",
+      "updated_at": "2026-07-20T11:59:41Z"
+    }
+  ],
+  "policy_evaluation": {
+    "schema_version": "pgdrill.recovery-policy-evaluation/v1",
+    "evaluated_at": "2026-07-20T12:00:00Z",
+    "recovery_proven_at": "2026-07-20T11:59:30Z",
+    "verdicts": [
+      {
+        "assertion": "rto",
+        "required": false,
+        "status": "not_configured",
+        "basis": "not_configured"
+      },
+      {
+        "assertion": "rpo",
+        "required": true,
+        "status": "passed",
+        "basis": "backup_finish_lower_bound",
+        "limit_millis": 300000,
+        "observed_millis": 60000,
+        "message": "selected backup finish proves a recoverable point within the maximum RPO"
+      },
+      {
+        "assertion": "backup_age",
+        "required": false,
+        "status": "not_configured",
+        "basis": "not_configured"
+      },
+      {
+        "assertion": "recovery_target",
+        "required": false,
+        "status": "not_configured",
+        "basis": "not_configured"
+      },
+      {
+        "assertion": "cleanup",
+        "required": false,
+        "status": "not_configured",
+        "basis": "not_configured"
+      }
+    ]
+  }
+}

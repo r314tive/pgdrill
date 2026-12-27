@@ -1,0 +1,67 @@
+schema_version: pgdrill.public-docs/v2
+site_url: https://pgcraft.tech/pgdrill/docs/
+default_locale: ru
+download_versions:
+  - v0.3.0-alpha.29
+  - v0.3.0-alpha.32
+locales:
+  - code: ru
+    docs_dir: docs/public
+    site_dir: dist/public-docs
+    site_path: ""
+    config_file: mkdocs.public.yml
+  - code: en
+    docs_dir: docs/public-en
+    site_dir: dist/public-docs/en
+    site_path: en/
+    config_file: mkdocs.public.en.yml
+routes:
+  - path: index.md
+    sources: [README.md, docs/v1.0-release-contract.md]
+  - path: overview.md
+    sources: [README.md, docs/architecture.md, docs/assurance-boundary.md]
+  - path: installation.md
+    sources: [docs/release.md, docs/container-image.md, LICENSING.md, THIRD_PARTY_NOTICES.md]
+  - path: local-demo.md
+    sources: [demo/local/rehearse.sh, test/integration/lib/runtime.sh, test/integration/walg/run.sh, test/integration/walg/run-in-container.sh, test/integration/pgbackrest/run.sh, test/integration/pgbackrest/run-in-container.sh]
+  - path: first-drill.md
+    sources: [docs/getting-started.md, docs/operator-guide.md]
+  - path: configuration.md
+    sources: [internal/config/config.go, cmd/pgdrill/sample_config.go, docs/configuration.md]
+  - path: concepts/architecture.md
+    sources: [docs/architecture.md, docs/control-plane-roadmap.md, docs/executor-configuration.md, internal/application/executorrun/file_config.go]
+  - path: concepts/lifecycle.md
+    sources: [internal/core/engine.go, docs/attempt-recovery.md]
+  - path: concepts/recovery-claim.md
+    sources: [docs/assurance-boundary.md, docs/recovery-policy.md]
+  - path: providers.md
+    sources: [docs/adapters.md, internal/adapters/barman/adapter.go, internal/adapters/pgprobackup/adapter.go, compatibility/matrix.yaml]
+  - path: targets.md
+    sources: [docs/restore-targets.md, internal/config/config.go]
+  - path: verification.md
+    sources: [docs/probes.md, docs/recovery-policy.md]
+  - path: evidence.md
+    sources: [docs/report-format.md, docs/history-format.md, docs/artifact-format.md, docs/recovery-policy.md, cmd/pgdrill/report_interpretation.go, cmd/pgdrill/history.go, internal/policy/evaluator.go]
+  - path: operations/deployment.md
+    sources: [docs/operator-guide.md, SECURITY.md]
+  - path: operations/scheduling.md
+    sources: [docs/operator-guide.md, docs/history-format.md, docs/artifact-format.md, cmd/pgdrill/main.go, cmd/pgdrill/history.go, internal/history/retention.go, examples/scheduling/pgdrill-cluster-a.service, examples/scheduling/pgdrill-cluster-a.timer, examples/scheduling/pgdrill-cluster-a.cron]
+  - path: operations/failures.md
+    sources: [docs/operator-guide.md, docs/attempt-recovery.md]
+  - path: operations/troubleshooting.md
+    sources: [docs/operator-guide.md, docs/compatibility.md, docs/preflight.md, docs/recovery-policy.md, internal/policy/evaluator.go, internal/preflight/preflight.go, internal/preflight/requirements.go, cmd/pgdrill/doctor_diagnostics.go, cmd/pgdrill/catalog_diagnostics.go, cmd/pgdrill/main.go]
+  - path: operations/state-inspection.md
+    sources: [cmd/pgdrill/state.go, internal/application/stateinspect/service.go, internal/controllerstore/inspection.go, internal/executor/inspection.go, internal/sqliteinspect/file.go, docs/adr/0035-offline-state-inspection.md]
+  - path: reference/cli.md
+    sources: [cmd/pgdrill/main.go, cmd/pgdrill/sample_config.go, cmd/pgdrill/catalog_diagnostics.go, cmd/pgdrill/history.go, cmd/pgdrill/artifact.go, cmd/pgdrill/attempt.go, cmd/pgdrill/state.go]
+  - path: reference/compatibility.md
+    sources: [compatibility/matrix.yaml, compatibility/README.md, docs/compatibility.md]
+  - path: reference/glossary.md
+    sources: [docs/architecture.md, docs/assurance-boundary.md]
+  - path: reference/support.md
+    sources: [SUPPORT.md, LICENSING.md, LICENSE, THIRD_PARTY_NOTICES.md]
+assets:
+  - assets/stylesheets/extra.css
+theme_overrides:
+  - main.html
+  - partials/alternate.html

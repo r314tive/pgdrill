@@ -1,0 +1,116 @@
+site_name: pgdrill Documentation
+site_description: PostgreSQL recovery readiness engine operator documentation
+site_url: https://pgcraft.tech/pgdrill/docs/en/
+docs_dir: docs/public-en
+site_dir: dist/public-docs/en
+strict: true
+use_directory_urls: true
+
+theme:
+  name: material
+  custom_dir: docs/public-overrides
+  language: en
+  font: false
+  icon:
+    logo: material/database-check-outline
+    admonition:
+      warning: material/alert
+      danger: material/alert-octagon
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.share
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search:
+      lang:
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: On this page
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra:
+  generator: false
+  docs_base_url: https://pgcraft.tech/pgdrill/docs/
+  current_locale_path: en/
+  alternate:
+    - name: Русский
+      link: https://pgcraft.tech/pgdrill/docs/
+      lang: ru
+      path: ""
+    - name: English
+      link: https://pgcraft.tech/pgdrill/docs/en/
+      lang: en
+      path: en/
+
+copyright: Copyright &copy; 2026 Ilmar Yunusov. Pre-1.0 evaluation documentation.
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Product overview: overview.md
+      - Installation: installation.md
+      - Local demo: local-demo.md
+      - First drill: first-drill.md
+      - Configuration: configuration.md
+  - Engine model:
+      - Architecture: concepts/architecture.md
+      - Drill lifecycle: concepts/lifecycle.md
+      - Recovery claim: concepts/recovery-claim.md
+      - Providers: providers.md
+      - Restore targets: targets.md
+      - Probes and policy: verification.md
+      - Reports and evidence: evidence.md
+  - Operations:
+      - Deployment and security: operations/deployment.md
+      - Scheduling and maintenance: operations/scheduling.md
+      - Failures and cleanup: operations/failures.md
+      - Troubleshooting: operations/troubleshooting.md
+      - Controller and executor diagnostics: operations/state-inspection.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Compatibility: reference/compatibility.md
+      - Glossary: reference/glossary.md
+      - Support and licensing: reference/support.md

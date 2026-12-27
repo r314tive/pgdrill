@@ -1,0 +1,33 @@
+Backup 20260102T040002:
+  Server Name            : legacy-demo
+  Status                 : DONE
+  PostgreSQL Version     : 90426
+  PGDATA directory       : /srv/postgresql/data
+  Tablespaces:
+    temp: /srv/postgresql/tablespaces/temp (oid: 16384)
+
+  Base backup information:
+    Disk usage           : 12.1 GiB (12.1 GiB with WALs)
+    Incremental size     : 2.7 GiB (-77.69%)
+    Timeline             : 1
+    Begin WAL            : 000000010000000A0000000B
+    End WAL              : 000000010000000A0000000B
+    WAL number           : 0
+    Begin time           : 2026-01-02 04:00:02+03:00
+    End time             : 2026-01-02 01:05:30.801667+00:00
+    Copy time            : 5 minutes, 24 seconds + 3 seconds startup
+    Estimated throughput : 160.2 MiB/s (2 jobs)
+    Begin Offset         : 40
+    End Offset           : 16777215
+    Begin LSN            : A/B0000028
+    End LSN              : A/B0FFFFFF
+
+  WAL information:
+    No of files          : 0
+    Disk usage           : 0 B
+    Last available       : None
+
+  Catalog information:
+    Retention Policy     : VALID
+    Previous Backup      : 20260101T040002
+    Next Backup          : 20260103T040002

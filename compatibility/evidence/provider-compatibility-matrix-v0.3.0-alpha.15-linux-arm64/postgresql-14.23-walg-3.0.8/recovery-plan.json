@@ -1,0 +1,74 @@
+{
+  "schema_version": "pgdrill.attempt-recovery-plan/v1",
+  "request": {
+    "attempt": {
+      "identity": {
+        "run_id": "integration-walg-killed-20260812T025539Z",
+        "attempt_id": "attempt-1",
+        "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+      },
+      "target": {
+        "type": "local",
+        "work_dir": "/validation/work/restore"
+      },
+      "recovery_target": {
+        "type": "latest"
+      }
+    },
+    "history_store": "/validation/history",
+    "checkpoint_store": "/output/killed-report.json.checkpoints",
+    "report_path": "/output/killed-report.json",
+    "remove_work_dir": true
+  },
+  "checkpoints": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:dc60ebf67f19423d9644e3c1890cbf2150e8802db5a191c812933a533d8fb11f",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T025539Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "target_preparation",
+        "kind": "target_prepare",
+        "name": "prepare-target",
+        "ordinal": 0
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:39.817469633Z",
+      "updated_at": "2026-08-12T02:55:39.819713716Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:4f573c79da5ca7864fac943a16d10e995efc4c903c4072982005bcadc4f53543",
+        "identity": {
+          "run_id": "integration-walg-killed-20260812T025539Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "wal-g-backup-fetch",
+        "ordinal": 1
+      },
+      "state": "intent",
+      "started_at": "2026-08-12T02:55:39.821356175Z",
+      "updated_at": "2026-08-12T02:55:39.821356175Z"
+    }
+  ],
+  "cleanup_operation": {
+    "key": "sha256:8a6b74dc318fd29d3b6528844c32253835b15ca8b1fda8713fa12114c8742246",
+    "identity": {
+      "run_id": "integration-walg-killed-20260812T025539Z",
+      "attempt_id": "attempt-1",
+      "spec_digest": "sha256:059196dd85f73d2704618c724efd5458a7bbb76595bc08fa2e5383c89e1eaf8d"
+    },
+    "stage": "target_cleanup",
+    "kind": "target_cleanup",
+    "name": "recover-cleanup-target",
+    "ordinal": 1073741824
+  },
+  "digest": "sha256:581d7918fd8e89ac52a06efa8c5d117f059317aaf4d045b0267034887e35c2d9"
+}

@@ -1,0 +1,14 @@
+cell_id	provider	provider_version	postgresql_version	status	exit_code	duration_seconds	log
+current-walg-pg18.4	walg	3.0.8	18.4	pass	0	44	logs/current-walg-pg18.4.log
+current-barman-pg18.4	barman	3.19.1	18.4	pass	0	22	logs/current-barman-pg18.4.log
+current-pgbackrest-pg18.4	pgbackrest	2.59.0	18.4	pass	0	13	logs/current-pgbackrest-pg18.4.log
+current-pgprobackup-pg18.4	pgprobackup	2.5.16	18.4	pass	0	257	logs/current-pgprobackup-pg18.4.log
+postgresql-14.23-walg-3.0.8	walg	3.0.8	14.23	pass	0	18	logs/postgresql-14.23-walg-3.0.8.log
+postgresql-15.18-walg-3.0.8	walg	3.0.8	15.18	pass	0	17	logs/postgresql-15.18-walg-3.0.8.log
+postgresql-16.14-walg-3.0.8	walg	3.0.8	16.14	pass	0	17	logs/postgresql-16.14-walg-3.0.8.log
+postgresql-17.10-walg-3.0.8	walg	3.0.8	17.10	pass	0	20	logs/postgresql-17.10-walg-3.0.8.log
+provider-walg-3.0.7-pg17.10	walg	3.0.7	17.10	pass	0	11	logs/provider-walg-3.0.7-pg17.10.log
+provider-barman-3.13.3-pg17.10	barman	3.13.3	17.10	pass	0	27	logs/provider-barman-3.13.3-pg17.10.log
+provider-pgbackrest-2.55.1-pg17.10	pgbackrest	2.55.1	17.10	pass	0	13	logs/provider-pgbackrest-2.55.1-pg17.10.log
+provider-pgbackrest-2.58.0-pg17.10	pgbackrest	2.58.0	17.10	pass	0	14	logs/provider-pgbackrest-2.58.0-pg17.10.log
+provider-pgprobackup-2.5.15-pg17.10	pgprobackup	2.5.15	17.10	pass	0	249	logs/provider-pgprobackup-2.5.15-pg17.10.log

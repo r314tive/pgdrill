@@ -1,0 +1,39 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "subject": [{
+    "name": "pkg:docker/pgdrill-local@v0.3.0-alpha.31?platform=linux%2Famd64",
+    "digest": {"sha256": "c2c742b209ab73de9b6cbc37403bee9eff569c295c6a5d4b844a3494831e4285"}
+  }],
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md",
+      "externalParameters": {
+        "configSource": {"path": "Dockerfile"},
+        "request": {
+          "frontend": "dockerfile.v0",
+          "args": {
+            "build-arg:ARCHIVE_VERSION": "0.3.0-alpha.31",
+            "build-arg:COMMIT": "88c91b28a1d4ccba9a7fbcc146c044bfea2505f0",
+            "build-arg:CREATED": "2026-09-09T13:37:35+05:00",
+            "build-arg:SOURCE_DATE_EPOCH": "1788943055",
+            "build-arg:VERSION": "v0.3.0-alpha.31"
+          },
+          "locals": [{"name": "context"}, {"name": "dockerfile"}],
+          "compatibilityVersion": 30
+        }
+      },
+      "resolvedDependencies": [
+        {
+          "uri": "pkg:docker/docker/buildkit-syft-scanner?digest=sha256:79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68&platform=linux%2Farm64",
+          "digest": {"sha256": "79e7b013cbec16bbb436f312819a49a4a57752b2270c1a9332ae1a10fcc82a68"}
+        },
+        {
+          "uri": "pkg:docker/debian@bookworm-slim?digest=sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818&platform=linux%2Famd64",
+          "digest": {"sha256": "7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818"}
+        }
+      ]
+    },
+    "runDetails": {"builder": {"id": "urn:pgdrill:builder:local-buildkit"}}
+  }
+}

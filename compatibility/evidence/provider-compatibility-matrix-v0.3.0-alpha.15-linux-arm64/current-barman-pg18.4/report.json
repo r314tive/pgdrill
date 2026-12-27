@@ -1,0 +1,1108 @@
+{
+  "schema_version": "pgdrill.report/v2",
+  "pgdrill_version": "pgdrill v0.3.0-alpha.15 (86edac84934de470e71234dde2390359099c82cf, 2026-08-12T02:54:31Z)",
+  "id": "integration-barman-latest-20260812T025500Z",
+  "attempt_id": "attempt-1",
+  "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b",
+  "spec": {
+    "schema_version": "pgdrill.drill-spec/v1",
+    "mode": "native",
+    "cluster": "integration-barman-postgresql",
+    "source": {
+      "ref": {
+        "id": "integration-barman-postgresql",
+        "driver": "barman",
+        "revision": "sha256:d13f1462301d659f2e36e696c8f023a4c36fe7258deb02897b8e09deebe65b39"
+      },
+      "provider": "barman"
+    },
+    "backup_selection": {
+      "type": "latest_available"
+    },
+    "target": {
+      "ref": {
+        "id": "/validation/work/restore",
+        "driver": "local",
+        "revision": "sha256:a60bc928f505fd90db426d8f77ea090f7247172bba9d48b9337ba314899af708"
+      },
+      "spec": {
+        "type": "local",
+        "work_dir": "/validation/work/restore"
+      }
+    },
+    "recovery_target": {
+      "type": "latest"
+    },
+    "policy": {
+      "maximum_rto": "5m0s",
+      "maximum_rpo": "10m0s",
+      "maximum_backup_age": "10m0s",
+      "require_recovery_target": true,
+      "require_cleanup": true
+    },
+    "probe_profile": {
+      "ref": {
+        "id": "integration-barman-postgresql/inline",
+        "driver": "inline",
+        "revision": "sha256:cb1f8dd73820453d2c0b5f837e9681b9363de5f9d9781b13a4b8b6334e2d9f17"
+      },
+      "probes": [
+        {
+          "type": "pg_isready",
+          "name": "pg_isready"
+        },
+        {
+          "type": "sql",
+          "name": "post_backup_wal_replayed"
+        },
+        {
+          "type": "amcheck",
+          "name": "structural_amcheck"
+        },
+        {
+          "type": "pg_dump",
+          "name": "schema_dump"
+        }
+      ]
+    }
+  },
+  "cluster": "integration-barman-postgresql",
+  "provider": "barman",
+  "backup": {
+    "id": "barman:integration/20260812T025458",
+    "provider": "barman",
+    "provider_id": "integration/20260812T025458",
+    "cluster_name": "integration",
+    "kind": "full",
+    "status": "available",
+    "finished_at": "2026-08-12T02:54:59Z",
+    "wal_range": {}
+  },
+  "target": {
+    "type": "local",
+    "work_dir": "/validation/work/restore"
+  },
+  "recovery_target": {
+    "type": "latest"
+  },
+  "started_at": "2026-08-12T02:55:00.738157337Z",
+  "finished_at": "2026-08-12T02:55:02.395722629Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "tool.barman",
+      "status": "passed",
+      "message": "3.19.1 Barman by EnterpriseDB (www.enterprisedb.com)",
+      "evidence_ids": [
+        "doctor:barman:0:2026-08-12T02:55:00.786448129Z"
+      ],
+      "attributes": {
+        "binary": "/usr/bin/barman",
+        "components": "provider.barman",
+        "normalized_version": "3.19.1",
+        "resolved_path": "/usr/bin/barman",
+        "tool": "barman",
+        "version": "3.19.1 Barman by EnterpriseDB (www.enterprisedb.com)",
+        "version_constraint": "\u003e=3.12.0,\u003c4.0.0",
+        "version_profile": "modern_json"
+      }
+    },
+    {
+      "name": "tool.postgres",
+      "status": "passed",
+      "message": "postgres (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:postgres:1:2026-08-12T02:55:00.78955217Z"
+      ],
+      "attributes": {
+        "binary": "postgres",
+        "components": "target.local",
+        "resolved_path": "/usr/lib/postgresql/18/bin/postgres",
+        "tool": "postgres",
+        "version": "postgres (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.psql",
+      "status": "passed",
+      "message": "psql (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:psql:2:2026-08-12T02:55:00.790853212Z"
+      ],
+      "attributes": {
+        "binary": "psql",
+        "components": "recovery.target,probe.post_backup_wal_replayed",
+        "resolved_path": "/usr/lib/postgresql/18/bin/psql",
+        "tool": "psql",
+        "version": "psql (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_isready",
+      "status": "passed",
+      "message": "pg_isready (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_isready:3:2026-08-12T02:55:00.791967962Z"
+      ],
+      "attributes": {
+        "binary": "pg_isready",
+        "components": "probe.pg_isready",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_isready",
+        "tool": "pg_isready",
+        "version": "pg_isready (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_amcheck",
+      "status": "passed",
+      "message": "pg_amcheck (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_amcheck:4:2026-08-12T02:55:00.793108837Z"
+      ],
+      "attributes": {
+        "binary": "pg_amcheck",
+        "components": "probe.structural_amcheck",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_amcheck",
+        "tool": "pg_amcheck",
+        "version": "pg_amcheck (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "tool.pg_dump",
+      "status": "passed",
+      "message": "pg_dump (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)",
+      "evidence_ids": [
+        "doctor:pg_dump:5:2026-08-12T02:55:00.79426717Z"
+      ],
+      "attributes": {
+        "binary": "pg_dump",
+        "components": "probe.schema_dump",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_dump",
+        "tool": "pg_dump",
+        "version": "pg_dump (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)"
+      }
+    },
+    {
+      "name": "barman-check",
+      "status": "passed",
+      "evidence_ids": [
+        "barman:barman-check:2026-08-12T02:55:00.903947045Z"
+      ],
+      "attributes": {
+        "operation": "barman-check"
+      }
+    },
+    {
+      "name": "barman-check-backup",
+      "status": "passed",
+      "evidence_ids": [
+        "barman:barman-check-backup:2026-08-12T02:55:00.964902879Z"
+      ],
+      "attributes": {
+        "operation": "barman-check-backup"
+      }
+    },
+    {
+      "name": "barman-show-backup",
+      "status": "passed",
+      "evidence_ids": [
+        "barman:barman-show-backup:2026-08-12T02:55:01.018719837Z"
+      ],
+      "attributes": {
+        "backup_id": "20260812T025458",
+        "backup_method": "rsync-concurrent",
+        "backup_type": "rsync",
+        "begin_lsn": "0/3000028",
+        "begin_time": "2026-08-12 02:54:58.900119+00:00",
+        "begin_wal": "000000010000000000000003",
+        "end_lsn": "0/3000120",
+        "end_time": "2026-08-12 02:54:59.195738+00:00",
+        "end_wal": "000000010000000000000003",
+        "operation": "barman-show-backup",
+        "postgres_version": "180004",
+        "server": "integration",
+        "status": "DONE",
+        "system_identifier": "7672973240936108063"
+      }
+    },
+    {
+      "name": "barman-generate-manifest",
+      "status": "passed",
+      "evidence_ids": [
+        "barman:barman-generate-manifest:2026-08-12T02:55:01.09004192Z"
+      ],
+      "attributes": {
+        "operation": "barman-generate-manifest"
+      }
+    },
+    {
+      "name": "barman-verify-backup",
+      "status": "passed",
+      "evidence_ids": [
+        "barman:barman-verify-backup:2026-08-12T02:55:01.169187295Z"
+      ],
+      "attributes": {
+        "operation": "barman-verify-backup"
+      }
+    },
+    {
+      "name": "recovery-target-attainment",
+      "status": "passed",
+      "message": "PostgreSQL runtime settings and recovery state prove target attainment",
+      "evidence_ids": [
+        "recovery-target:observe:2026-08-12T02:55:02.306217129Z"
+      ],
+      "attributes": {
+        "configured_recovery_target_action": "pause",
+        "proof_protocol": "pgdrill.recovery-observation/v2",
+        "recovery_state": "recovery_complete",
+        "recovery_target_inclusive": "default",
+        "recovery_target_timeline": "",
+        "recovery_target_type": "latest",
+        "recovery_target_value": ""
+      }
+    },
+    {
+      "name": "pg_isready",
+      "probe": "pg_isready",
+      "status": "passed",
+      "message": "pg_isready reported accepting connections",
+      "evidence_ids": [
+        "pg_isready:attempt:1:2026-08-12T02:55:02.310895046Z"
+      ],
+      "attributes": {
+        "attempt_count": "1",
+        "probe_name": "pg_isready",
+        "retained_attempt_evidence": "1"
+      }
+    },
+    {
+      "name": "post_backup_wal_replayed",
+      "probe": "sql",
+      "status": "passed",
+      "message": "SQL boolean assertion passed",
+      "evidence_ids": [
+        "sql:run:2026-08-12T02:55:02.315847088Z"
+      ],
+      "attributes": {
+        "assertion": "boolean_true",
+        "probe_name": "post_backup_wal_replayed"
+      }
+    },
+    {
+      "name": "structural_amcheck",
+      "probe": "amcheck",
+      "status": "passed",
+      "message": "pg_amcheck completed without reported corruption",
+      "evidence_ids": [
+        "pg_amcheck:run:2026-08-12T02:55:02.357764588Z"
+      ],
+      "attributes": {
+        "probe_name": "structural_amcheck"
+      }
+    },
+    {
+      "name": "schema_dump",
+      "probe": "pg_dump",
+      "status": "passed",
+      "message": "pg_dump completed successfully",
+      "evidence_ids": [
+        "pg_dump:run:2026-08-12T02:55:02.382640129Z"
+      ],
+      "attributes": {
+        "probe_name": "schema_dump"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "doctor:barman:0:2026-08-12T02:55:00.786448129Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.786448129Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--version"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:00.739715379Z",
+        "finished_at": "2026-08-12T02:55:00.786448129Z",
+        "duration_millis": 46,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "3.19.1 Barman by EnterpriseDB (www.enterprisedb.com)\n",
+        "stdout_bytes": 53
+      },
+      "attributes": {
+        "components": "provider.barman",
+        "operation": "version",
+        "tool": "barman"
+      }
+    },
+    {
+      "id": "doctor:postgres:1:2026-08-12T02:55:00.78955217Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.78955217Z",
+      "command": {
+        "path": "postgres",
+        "resolved_path": "/usr/lib/postgresql/18/bin/postgres",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T02:55:00.786499879Z",
+        "finished_at": "2026-08-12T02:55:00.78955217Z",
+        "duration_millis": 3,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "postgres (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)\n",
+        "stdout_bytes": 52
+      },
+      "attributes": {
+        "components": "target.local",
+        "operation": "version",
+        "tool": "postgres"
+      }
+    },
+    {
+      "id": "doctor:psql:2:2026-08-12T02:55:00.790853212Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.790853212Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/18/bin/psql",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T02:55:00.789578004Z",
+        "finished_at": "2026-08-12T02:55:00.790853212Z",
+        "duration_millis": 1,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "psql (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)\n",
+        "stdout_bytes": 48
+      },
+      "attributes": {
+        "components": "recovery.target,probe.post_backup_wal_replayed",
+        "operation": "version",
+        "tool": "psql"
+      }
+    },
+    {
+      "id": "doctor:pg_isready:3:2026-08-12T02:55:00.791967962Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.791967962Z",
+      "command": {
+        "path": "pg_isready",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_isready",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T02:55:00.79087067Z",
+        "finished_at": "2026-08-12T02:55:00.791967962Z",
+        "duration_millis": 1,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_isready (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)\n",
+        "stdout_bytes": 54
+      },
+      "attributes": {
+        "components": "probe.pg_isready",
+        "operation": "version",
+        "tool": "pg_isready"
+      }
+    },
+    {
+      "id": "doctor:pg_amcheck:4:2026-08-12T02:55:00.793108837Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.793108837Z",
+      "command": {
+        "path": "pg_amcheck",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_amcheck",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T02:55:00.791985795Z",
+        "finished_at": "2026-08-12T02:55:00.793108837Z",
+        "duration_millis": 1,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_amcheck (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)\n",
+        "stdout_bytes": 54
+      },
+      "attributes": {
+        "components": "probe.structural_amcheck",
+        "operation": "version",
+        "tool": "pg_amcheck"
+      }
+    },
+    {
+      "id": "doctor:pg_dump:5:2026-08-12T02:55:00.79426717Z",
+      "kind": "command",
+      "source": "doctor",
+      "collected_at": "2026-08-12T02:55:00.79426717Z",
+      "command": {
+        "path": "pg_dump",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_dump",
+        "args": [
+          "--version"
+        ],
+        "started_at": "2026-08-12T02:55:00.793149254Z",
+        "finished_at": "2026-08-12T02:55:00.79426717Z",
+        "duration_millis": 1,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "pg_dump (PostgreSQL) 18.4 (Debian 18.4-1.pgdg13+1)\n",
+        "stdout_bytes": 51
+      },
+      "attributes": {
+        "components": "probe.schema_dump",
+        "operation": "version",
+        "tool": "pg_dump"
+      }
+    },
+    {
+      "id": "barman:list-backups:2026-08-12T02:55:00.84393467Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:00.84393467Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "--format",
+          "json",
+          "list-backups",
+          "integration"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:00.794698254Z",
+        "finished_at": "2026-08-12T02:55:00.84393467Z",
+        "duration_millis": 49,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"integration\": [{\"backup_id\": \"20260812T025458\", \"backup_type\": \"rsync\", \"end_time\": \"Wed Aug 12 02:54:59 2026\", \"end_time_timestamp\": \"1786503299\", \"retention_status\": \"-\", \"size\": \"38.7 MiB\", \"size_bytes\": 40536786, \"status\": \"DONE\", \"wal_size\": \"16.0 MiB\", \"wal_size_bytes\": 16777216}]}",
+        "stdout_bytes": 290
+      },
+      "attributes": {
+        "operation": "list-backups"
+      }
+    },
+    {
+      "id": "barman:barman-check:2026-08-12T02:55:00.903947045Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:00.903947045Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "check",
+          "integration"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:00.84477817Z",
+        "finished_at": "2026-08-12T02:55:00.903947045Z",
+        "duration_millis": 59,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "Server integration:\n\tPostgreSQL: OK\n\tsuperuser or standard user with backup privileges: OK\n\twal_level: OK\n\tdirectories: OK\n\tretention policy settings: OK\n\tbackup maximum age: OK (no last_backup_maximum_age provided)\n\tbackup minimum size: OK (22.7 MiB)\n\twal maximum age: OK (no last_wal_maximum_age provided)\n\twal size: OK (16.0 MiB)\n\tcompression settings: OK\n\tfailed backups: OK (there are 0 failed backups)\n\tminimum redundancy requirements: OK (have 1 non-incremental backups, expected at least 1)\n\tlocal PGDATA: OK (Access to local PGDATA)\n\tsystemid coherence: OK\n\tarchive_mode: OK\n\tarchive_command: OK\n\tcontinuous archiving: OK\n\tarchiver errors: OK\n",
+        "stdout_bytes": 652
+      },
+      "attributes": {
+        "operation": "barman-check"
+      }
+    },
+    {
+      "id": "barman:barman-check-backup:2026-08-12T02:55:00.964902879Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:00.964902879Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "check-backup",
+          "integration",
+          "20260812T025458"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:00.903979962Z",
+        "finished_at": "2026-08-12T02:55:00.964902879Z",
+        "duration_millis": 60,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "barman-check-backup"
+      }
+    },
+    {
+      "id": "barman:barman-show-backup:2026-08-12T02:55:01.018719837Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:01.018719837Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "--format",
+          "json",
+          "show-backup",
+          "integration",
+          "20260812T025458"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:00.964947837Z",
+        "finished_at": "2026-08-12T02:55:01.018719837Z",
+        "duration_millis": 53,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"integration\": {\"backup_id\": \"20260812T025458\", \"backup_type\": \"rsync\", \"base_backup_information\": {\"backup_method\": \"rsync-concurrent\", \"backup_size\": \"22.7 MiB\", \"backup_size_bytes\": 23759570, \"backup_size_with_wals\": \"38.7 MiB\", \"backup_size_with_wals_bytes\": 40536786, \"begin_lsn\": \"0/3000028\", \"begin_offset\": 40, \"begin_time\": \"2026-08-12 02:54:58.900119+00:00\", \"begin_time_timestamp\": \"1786503298\", \"begin_wal\": \"000000010000000000000003\", \"compression\": null, \"copy_time\": \"less than one second\", \"copy_time_seconds\": 0.146415, \"encryption\": null, \"end_lsn\": \"0/3000120\", \"end_offset\": 288, \"end_time\": \"2026-08-12 02:54:59.195738+00:00\", \"end_time_timestamp\": \"1786503299\", \"end_wal\": \"000000010000000000000003\", \"number_of_workers\": 1, \"resources_saved\": \"0 B\", \"resources_saved_bytes\": 0, \"resources_saved_percentage\": \"0.00%\", \"throughput\": \"154.8 MiB/s\", \"throughput_bytes\": 162275518, \"timeline\": 1, \"wal_num\": 1, \"wal_size\": \"16.0 MiB\", \"wal_size_bytes\": 16777216}, \"catalog_information\": {\"next_backup\": \"- (this is the latest base backup)\", \"previous_backup\": \"- (this is the oldest base backup)\", \"retention_policy\": \"not enforced\"}, \"cluster_size\": \"22.8 MiB\", \"cluster_size_bytes\": 23901069, \"pgdata_directory\": \"/validation/source-data\", \"postgresql_version\": 180004, \"server_information\": {\"data_checksums\": \"on\", \"summarize_wal\": \"off\"}, \"status\": \"DONE\", \"system_id\": \"7672973240936108063\", \"tablespaces\": [], \"wal_information\": {\"compression_ratio\": 0, \"disk_usage\": \"16.0 MiB\", \"disk_usage_bytes\": 16777216, \"last_available\": \"000000010000000000000004\", \"no_of_files\": 1, \"timelines\": [], \"wal_rate\": \"5529.95/hour\", \"wal_rate_per_second\": 1.536098256284948}}}",
+        "stdout_bytes": 1688
+      },
+      "attributes": {
+        "operation": "barman-show-backup"
+      }
+    },
+    {
+      "id": "barman:barman-generate-manifest:2026-08-12T02:55:01.09004192Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:01.09004192Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "generate-manifest",
+          "integration",
+          "20260812T025458"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:01.018834754Z",
+        "finished_at": "2026-08-12T02:55:01.09004192Z",
+        "duration_millis": 71,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "Backup manifest for backup '20260812T025458' successfully generated for server ['integration']\n",
+        "stdout_bytes": 95
+      },
+      "attributes": {
+        "operation": "barman-generate-manifest"
+      }
+    },
+    {
+      "id": "barman:barman-verify-backup:2026-08-12T02:55:01.169187295Z",
+      "kind": "command",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:01.169187295Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "verify-backup",
+          "integration",
+          "20260812T025458"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "started_at": "2026-08-12T02:55:01.09010542Z",
+        "finished_at": "2026-08-12T02:55:01.169187295Z",
+        "duration_millis": 79,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "Verifying backup '20260812T025458' on server ['integration']\nCalling pg_verifybackup\nbackup successfully verified\n",
+        "stdout_bytes": 114
+      },
+      "attributes": {
+        "operation": "barman-verify-backup"
+      }
+    },
+    {
+      "id": "barman:restore-plan:2026-08-12T02:55:01.17172592Z",
+      "kind": "plan",
+      "source": "barman",
+      "collected_at": "2026-08-12T02:55:01.17172592Z",
+      "attributes": {
+        "operation": "restore-plan"
+      }
+    },
+    {
+      "id": "local:execute:barman-restore:2026-08-12T02:55:01.524185004Z",
+      "kind": "command",
+      "source": "local",
+      "collected_at": "2026-08-12T02:55:01.524185004Z",
+      "command": {
+        "path": "/usr/bin/barman",
+        "resolved_path": "/usr/bin/barman",
+        "args": [
+          "--config",
+          "/opt/pgdrill/test/barman.conf",
+          "restore",
+          "--get-wal",
+          "integration",
+          "20260812T025458",
+          "/validation/work/restore/data"
+        ],
+        "env": {
+          "BARMAN_CONFIG_FILE": "/opt/pgdrill/test/barman.conf"
+        },
+        "work_dir": "/validation/work/restore",
+        "started_at": "2026-08-12T02:55:01.17748217Z",
+        "finished_at": "2026-08-12T02:55:01.524185004Z",
+        "duration_millis": 346,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "Starting local restore for server integration using backup 20260812T025458\nDestination directory: /validation/work/restore/data\nCopying the base backup.\nGenerating recovery configuration\nIdentify dangerous settings in destination directory.\n\nIMPORTANT\nThese settings have been modified to prevent data losses\n\npostgresql.conf line 892: archive_command = false\n\nWARNING\nYou are required to review the following options as potentially dangerous\n\npostgresql.conf line 890: unix_socket_directories = '/validation/source-socket'\n\nWARNING: 'get-wal' is in the specified 'recovery_options'.\nBefore you start up the PostgreSQL server, please review the postgresql.auto.conf file\ninside the target directory. Make sure that 'restore_command' can be executed by the PostgreSQL user.\n\nRestore operation completed (start time: 2026-08-12 02:55:01.223043+00:00, elapsed time: less than one second)\nYour PostgreSQL server has been successfully prepared for recovery!\n",
+        "stdout_bytes": 953
+      },
+      "attributes": {
+        "operation": "execute:barman-restore"
+      }
+    },
+    {
+      "id": "local:file-write:2026-08-12T02:55:01.528734962Z",
+      "kind": "file",
+      "source": "local",
+      "collected_at": "2026-08-12T02:55:01.528734962Z",
+      "attributes": {
+        "append": "true",
+        "bytes": "120",
+        "mode": "0600",
+        "operation": "file-write",
+        "path": "/validation/work/restore/data/postgresql.auto.conf",
+        "step": "barman-recovery-command"
+      }
+    },
+    {
+      "id": "local:postgres-start:2026-08-12T02:55:01.531924962Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:55:01.531924962Z",
+      "attributes": {
+        "archive_mode": "off",
+        "binary": "postgres",
+        "data_directory": "/validation/work/restore/data",
+        "host": "127.0.0.1",
+        "log_path": "/validation/work/restore/postgres.log",
+        "operation": "postgres-start",
+        "pid": "229",
+        "port": "55433",
+        "startup_status": "ready",
+        "startup_wait_millis": "250"
+      }
+    },
+    {
+      "id": "recovery-target:observe:2026-08-12T02:55:02.306217129Z",
+      "kind": "command",
+      "source": "postgres-recovery",
+      "collected_at": "2026-08-12T02:55:02.306217129Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/18/bin/psql",
+        "args": [
+          "-X",
+          "-A",
+          "-t",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-d",
+          "[REDACTED]",
+          "-c",
+          "WITH recovery_state AS MATERIALIZED (\n  SELECT pg_is_in_recovery() AS in_recovery\n)\nSELECT json_build_object(\n  'schema_version', 'pgdrill.recovery-observation/v2',\n  'in_recovery', in_recovery,\n  'replay_paused', CASE\n    WHEN in_recovery THEN pg_is_wal_replay_paused()\n    ELSE false\n  END,\n  'replay_pause_state', CASE\n    WHEN in_recovery THEN pg_get_wal_replay_pause_state()\n    ELSE 'not paused'\n  END,\n  'recovery_target', current_setting('recovery_target', true),\n  'recovery_target_time', current_setting('recovery_target_time', true),\n  'recovery_target_lsn', current_setting('recovery_target_lsn', true),\n  'recovery_target_xid', current_setting('recovery_target_xid', true),\n  'recovery_target_name', current_setting('recovery_target_name', true),\n  'recovery_target_timeline', current_setting('recovery_target_timeline', true),\n  'recovery_target_inclusive', current_setting('recovery_target_inclusive', true),\n  'recovery_target_action', current_setting('recovery_target_action', true)\n)::text\nFROM recovery_state;"
+        ],
+        "started_at": "2026-08-12T02:55:02.292728046Z",
+        "finished_at": "2026-08-12T02:55:02.306217129Z",
+        "duration_millis": 13,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "{\"schema_version\" : \"pgdrill.recovery-observation/v2\", \"in_recovery\" : false, \"replay_paused\" : false, \"replay_pause_state\" : \"not paused\", \"recovery_target\" : \"\", \"recovery_target_time\" : \"\", \"recovery_target_lsn\" : \"\", \"recovery_target_xid\" : \"\", \"recovery_target_name\" : \"\", \"recovery_target_timeline\" : \"latest\", \"recovery_target_inclusive\" : \"on\", \"recovery_target_action\" : \"pause\"}\n",
+        "stdout_bytes": 389
+      },
+      "attributes": {
+        "operation": "observe-recovery-target"
+      }
+    },
+    {
+      "id": "pg_isready:attempt:1:2026-08-12T02:55:02.310895046Z",
+      "kind": "command",
+      "source": "pg_isready",
+      "collected_at": "2026-08-12T02:55:02.310895046Z",
+      "command": {
+        "path": "pg_isready",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_isready",
+        "args": [
+          "-d",
+          "[REDACTED]",
+          "-t",
+          "3"
+        ],
+        "started_at": "2026-08-12T02:55:02.306554046Z",
+        "finished_at": "2026-08-12T02:55:02.310895046Z",
+        "duration_millis": 4,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout": "127.0.0.1:55433 - accepting connections\n",
+        "stdout_bytes": 40
+      },
+      "attributes": {
+        "attempt": "1",
+        "operation": "run",
+        "probe_name": "pg_isready"
+      }
+    },
+    {
+      "id": "sql:run:2026-08-12T02:55:02.315847088Z",
+      "kind": "command",
+      "source": "sql",
+      "collected_at": "2026-08-12T02:55:02.315847088Z",
+      "command": {
+        "path": "psql",
+        "resolved_path": "/usr/lib/postgresql/18/bin/psql",
+        "args": [
+          "-X",
+          "-q",
+          "-A",
+          "-t",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-d",
+          "[REDACTED]",
+          "-c",
+          "select count(*) = 101 and bool_or(payload = 'post-backup-wal-sentinel') from public.pgdrill_integration_probe"
+        ],
+        "started_at": "2026-08-12T02:55:02.311026963Z",
+        "finished_at": "2026-08-12T02:55:02.315847088Z",
+        "duration_millis": 4,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        },
+        "stdout_bytes": 2
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "post_backup_wal_replayed",
+        "stdout_policy": "assertion_value_not_retained"
+      }
+    },
+    {
+      "id": "pg_amcheck:run:2026-08-12T02:55:02.357764588Z",
+      "kind": "command",
+      "source": "amcheck",
+      "collected_at": "2026-08-12T02:55:02.357764588Z",
+      "command": {
+        "path": "pg_amcheck",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_amcheck",
+        "args": [
+          "[REDACTED]",
+          "--on-error-stop"
+        ],
+        "started_at": "2026-08-12T02:55:02.315912879Z",
+        "finished_at": "2026-08-12T02:55:02.357764588Z",
+        "duration_millis": 41,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "structural_amcheck"
+      }
+    },
+    {
+      "id": "pg_dump:run:2026-08-12T02:55:02.382640129Z",
+      "kind": "command",
+      "source": "pg_dump",
+      "collected_at": "2026-08-12T02:55:02.382640129Z",
+      "command": {
+        "path": "pg_dump",
+        "resolved_path": "/usr/lib/postgresql/18/bin/pg_dump",
+        "args": [
+          "--dbname",
+          "[REDACTED]",
+          "--file",
+          "/dev/null",
+          "--no-owner",
+          "--no-privileges",
+          "--schema-only"
+        ],
+        "started_at": "2026-08-12T02:55:02.357832838Z",
+        "finished_at": "2026-08-12T02:55:02.382640129Z",
+        "duration_millis": 24,
+        "exit_status": {
+          "started": true,
+          "exited": true,
+          "success": true,
+          "exit_code": 0
+        }
+      },
+      "attributes": {
+        "operation": "run",
+        "probe_name": "schema_dump"
+      }
+    },
+    {
+      "id": "local:postgres-stop:2026-08-12T02:55:02.389558504Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:55:02.389558504Z",
+      "attributes": {
+        "exit_error": "",
+        "log_path": "/validation/work/restore/postgres.log",
+        "operation": "postgres-stop",
+        "pid": "229",
+        "port": "55433",
+        "postgres_shutdown": "terminated"
+      }
+    },
+    {
+      "id": "local:destroy:2026-08-12T02:55:02.393037921Z",
+      "kind": "runtime",
+      "source": "local",
+      "collected_at": "2026-08-12T02:55:02.393037921Z",
+      "attributes": {
+        "cleanup": "removed",
+        "operation": "destroy",
+        "work_dir": "/validation/work/restore"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:d8491a7a95a75ee602a21d292eb78d4ff4a93a297aa91b9ac94c1afc6991bd1d",
+        "identity": {
+          "run_id": "integration-barman-latest-20260812T025500Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b"
+        },
+        "stage": "target_preparation",
+        "kind": "target_prepare",
+        "name": "prepare-target",
+        "ordinal": 0
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:01.172128587Z",
+      "updated_at": "2026-08-12T02:55:01.174683629Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:f865d5a5d74a5bb6198104f2bdd138274347b597bf59fea08972def8da56267b",
+        "identity": {
+          "run_id": "integration-barman-latest-20260812T025500Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "barman-restore",
+        "ordinal": 1
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:01.176352254Z",
+      "updated_at": "2026-08-12T02:55:01.524433587Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:406148c59745dc5d455f9f9e348d738c6c7a8fb4c7a9f5d2149538948bf6c00e",
+        "identity": {
+          "run_id": "integration-barman-latest-20260812T025500Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b"
+        },
+        "stage": "restore_execution",
+        "kind": "restore_step",
+        "name": "barman-recovery-command",
+        "ordinal": 2
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:01.527132296Z",
+      "updated_at": "2026-08-12T02:55:01.528767671Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:3cbea29c884b777e73c69ddc1f2501a913b95fd10dcea72b88e3ef62ff6ec80e",
+        "identity": {
+          "run_id": "integration-barman-latest-20260812T025500Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b"
+        },
+        "stage": "postgres_start",
+        "kind": "postgres_start",
+        "name": "start-postgres",
+        "ordinal": 3
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:01.530743504Z",
+      "updated_at": "2026-08-12T02:55:01.782846879Z"
+    },
+    {
+      "schema_version": "pgdrill.operation-checkpoint/v1",
+      "operation": {
+        "key": "sha256:0dd91d349ee599cca9af07c2dc0305973e2b7b1b002ecf5fe0262f58b78ee47f",
+        "identity": {
+          "run_id": "integration-barman-latest-20260812T025500Z",
+          "attempt_id": "attempt-1",
+          "spec_digest": "sha256:2b63d291b6f2eb552901f13f2ca483c52f6d090e39495fb8a38ff2cdb3ba4e2b"
+        },
+        "stage": "target_cleanup",
+        "kind": "target_cleanup",
+        "name": "cleanup-target",
+        "ordinal": 4
+      },
+      "state": "succeeded",
+      "started_at": "2026-08-12T02:55:02.383567379Z",
+      "updated_at": "2026-08-12T02:55:02.393039629Z"
+    }
+  ],
+  "policy_evaluation": {
+    "schema_version": "pgdrill.recovery-policy-evaluation/v1",
+    "evaluated_at": "2026-08-12T02:55:02.395530463Z",
+    "recovery_proven_at": "2026-08-12T02:55:02.382689796Z",
+    "verdicts": [
+      {
+        "assertion": "rto",
+        "required": true,
+        "status": "passed",
+        "basis": "drill_start_to_recovery_proof",
+        "limit_millis": 300000,
+        "observed_millis": 1644,
+        "message": "recovery proof completed within the maximum RTO"
+      },
+      {
+        "assertion": "rpo",
+        "required": true,
+        "status": "passed",
+        "basis": "backup_finish_lower_bound",
+        "limit_millis": 600000,
+        "observed_millis": 1738,
+        "message": "selected backup finish proves a recoverable point within the maximum RPO"
+      },
+      {
+        "assertion": "backup_age",
+        "required": true,
+        "status": "passed",
+        "basis": "drill_start_to_backup_finish",
+        "limit_millis": 600000,
+        "observed_millis": 1738,
+        "message": "selected backup is within the maximum backup age"
+      },
+      {
+        "assertion": "recovery_target",
+        "required": true,
+        "status": "passed",
+        "basis": "post_restore_probes",
+        "satisfied": true,
+        "message": "PostgreSQL started and all required post-restore probes passed after applying the requested target"
+      },
+      {
+        "assertion": "cleanup",
+        "required": true,
+        "status": "passed",
+        "basis": "target_cleanup_checkpoint",
+        "satisfied": true,
+        "message": "owned target cleanup completed successfully"
+      }
+    ]
+  }
+}

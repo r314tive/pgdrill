@@ -1,0 +1,12 @@
+pgdrill=pgdrill v0.3.0-alpha.15 (86edac84934de470e71234dde2390359099c82cf, 2026-08-12T02:54:31Z)
+wal_g=wal-g version v3.0.8	f81943e	2026.01.21_14:32:41	PostgreSQL
+postgresql=postgres (PostgreSQL) 14.23 (Debian 14.23-1.pgdg13+1)
+storage_backend=file
+latest_recovery_source_rows=101
+timestamp_recovery_target=2026-08-12T02:55:35.851123Z
+source_rows_after_target=102
+sentinel_wal=000000010000000000000003
+last_archived_wal=000000010000000000000003
+post_target_wal=000000010000000000000004
+last_archived_post_target_wal=000000010000000000000004
+[{"backup_name":"base_000000010000000000000002","time":"2026-08-12T02:55:34.777526005Z","wal_file_name":"000000010000000000000002","storage_name":"default","start_time":"2026-08-12T02:55:33.667506Z","finish_time":"2026-08-12T02:55:34.776004Z","date_fmt":"%Y-%m-%dT%H:%M:%S.%fZ","hostname":"05dd2fb8d7b8","data_dir":"/validation/source-data","pg_version":140023,"start_lsn":33554472,"finish_lsn":33554688,"is_permanent":false,"system_identifier":7672973390781059119,"uncompressed_size":26786959,"compressed_size":4847741}]

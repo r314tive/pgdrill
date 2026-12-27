@@ -1,0 +1,10 @@
+scope=full
+started_at=2026-08-12T10:44:27Z
+commit=b88ac851f47b3e2869c165ac6b418aeabfac9cf4
+dirty_tree=false
+require_clean=true
+target_arch=amd64
+go_version=go1.26.5
+finished_at=2026-08-12T10:56:29Z
+cell_count=13
+failure_count=0

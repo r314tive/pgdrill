@@ -1,0 +1,101 @@
+name: compatibility
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Native compatibility matrix scope
+        required: true
+        default: full
+        type: choice
+        options:
+          - current
+          - postgresql
+          - providers
+          - full
+      target_arch:
+        description: Linux target architecture
+        required: true
+        default: amd64
+        type: choice
+        options:
+          - amd64
+          - arm64
+      candidate_version:
+        description: Exact pgdrill version embedded in reports and release archives
+        required: true
+        default: v0.0.0-integration
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}-${{ inputs.scope }}-${{ inputs.target_arch }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: ${{ inputs.scope }} (linux/${{ inputs.target_arch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Check out source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: .go-version
+          cache-dependency-path: go.sum
+      - name: Check integration harness
+        run: make -s integration-runtime-test integration-check
+      - name: Run native compatibility matrix
+        env:
+          MATRIX_SCOPE: ${{ inputs.scope }}
+          PGDRILL_INTEGRATION_TARGET_ARCH: ${{ inputs.target_arch }}
+          PGDRILL_INTEGRATION_VERSION: ${{ inputs.candidate_version }}
+        run: test/integration/native-matrix.sh "${MATRIX_SCOPE}"
+      - name: Upload compatibility artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: compatibility-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.scope }}-${{ inputs.target_arch }}
+          path: .cache/integration
+          if-no-files-found: error
+          include-hidden-files: false
+          retention-days: 14
+
+  supplemental:
+    name: Candidate evidence (linux/amd64)
+    if: inputs.scope == 'full' && inputs.target_arch == 'amd64'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: .go-version
+          cache-dependency-path: go.sum
+      - name: Check integration harness
+        run: make -s integration-runtime-test integration-check
+      - name: Run candidate evidence campaign
+        env:
+          PGDRILL_INTEGRATION_REQUIRE_CLEAN: "true"
+          PGDRILL_INTEGRATION_TARGET_ARCH: amd64
+          PGDRILL_INTEGRATION_VERSION: ${{ inputs.candidate_version }}
+        run: test/integration/candidate-evidence.sh
+      - name: Upload candidate evidence artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: candidate-evidence-${{ github.run_id }}-${{ github.run_attempt }}-linux-amd64
+          path: .cache/integration
+          if-no-files-found: error
+          include-hidden-files: false
+          retention-days: 14

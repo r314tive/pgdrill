@@ -1,0 +1,10 @@
+scope=full
+started_at=2026-08-12T02:54:44Z
+commit=86edac84934de470e71234dde2390359099c82cf
+dirty_tree=false
+require_clean=true
+target_arch=docker-daemon-native
+go_version=go1.26.5
+finished_at=2026-08-12T02:57:04Z
+cell_count=13
+failure_count=0

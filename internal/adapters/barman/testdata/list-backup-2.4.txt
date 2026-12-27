@@ -1,0 +1,3 @@
+legacy-demo 20260103T040002 - Sat Jan  3 01:05:38 2026 - Size: 12.3 GiB - WAL Size: 0 B (tablespaces: temp:/srv/postgresql/tablespaces/temp) - OBSOLETE
+legacy-demo 20260102T040002 - Fri Jan  2 01:05:30 2026 - Size: 12.1 GiB - WAL Size: 0 B (tablespaces: temp:/srv/postgresql/tablespaces/temp)
+legacy-demo 20260101T040002 - FAILED

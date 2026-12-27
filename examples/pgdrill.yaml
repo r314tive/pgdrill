@@ -1,0 +1,49 @@
+cluster:
+  name: production-main
+
+provider:
+  type: wal-g
+  timeout: 30m
+  wal_verify:
+    enabled: true
+    scope: selected_backup
+  env:
+    WALG_FILE_PREFIX: /backups/postgresql/production-main
+
+target:
+  type: local
+  work_dir: /var/tmp/pgdrill/production-main
+  remove_work_dir: true
+  env:
+    PGUSER: postgres
+    PGDATABASE: postgres
+
+restore:
+  timeout: 6h
+  verify_backup:
+    enabled: false
+
+recovery:
+  target: latest
+
+policy:
+  maximum_rto: 2h
+  maximum_backup_age: 24h
+  require_recovery_target: true
+  require_cleanup: true
+
+probes:
+  - type: pg_isready
+    timeout: 10s
+  - type: sql
+    name: boolean_smoke
+    query: "select true"
+    expect_true: true
+    timeout: 10s
+  - type: pg_dump
+    mode: schema
+    timeout: 30s
+
+report:
+  format: json
+  path: ./pgdrill-report.json
