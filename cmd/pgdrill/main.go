@@ -640,7 +640,7 @@ func runVersion(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 
-	if _, err := fmt.Fprintln(stdout, version.String()); err != nil {
+	if _, err := fmt.Fprintln(stdout, version.Display()); err != nil {
 		fmt.Fprintf(stderr, "write version output: %v\n", err)
 		return 1
 	}
