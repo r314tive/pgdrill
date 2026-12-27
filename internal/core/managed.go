@@ -120,18 +120,6 @@ func (e ManagedEngine) Run(ctx context.Context, req ManagedDrillRequest) (model.
 		}
 		defer release()
 	}
-	if err := lifecycle.Start(ctx); err != nil {
-		if policyErr := recordRecoveryPolicyEvaluation(&result, specDocument.Policy, recoveryTarget, recoveryProofTime{}, clock); policyErr != nil {
-			err = errors.Join(err, fmt.Errorf("evaluate recovery policy: %w", policyErr))
-		}
-		result.Failure = model.NewDrillFailure(model.DrillStageReportWrite, err, result.Evidence)
-		status := model.DrillStatusFailed
-		if contextTerminated(ctx) {
-			status = model.DrillStatusAborted
-		}
-		return lifecycle.FinishValidated(ctx, status, err, report.ValidateProduced)
-	}
-
 	var proofTime recoveryProofTime
 	fail := func(stage model.DrillStage, runErr error) (model.DrillResult, error) {
 		if result.PolicyEvaluation == nil {
@@ -146,6 +134,9 @@ func (e ManagedEngine) Run(ctx context.Context, req ManagedDrillRequest) (model.
 			status = model.DrillStatusAborted
 		}
 		return lifecycle.FinishValidated(ctx, status, runErr, report.ValidateProduced)
+	}
+	if err := lifecycle.Start(ctx); err != nil {
+		return fail(model.DrillStageReportWrite, err)
 	}
 	var operations *operationExecutor
 
