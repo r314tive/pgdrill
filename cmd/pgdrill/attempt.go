@@ -51,7 +51,6 @@ func runAttemptRecover(
 	fs := flag.NewFlagSet("attempt recover", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	var configPath string
-	var configPathLong string
 	var runID string
 	var attemptID string
 	var historyStore string
@@ -60,8 +59,7 @@ func runAttemptRecover(
 	var confirmation string
 	var executorStopped bool
 	var format string
-	fs.StringVar(&configPath, "f", "", "configuration file used by the interrupted attempt")
-	fs.StringVar(&configPathLong, "config", "", "configuration file used by the interrupted attempt")
+	bindConfigPath(fs, &configPath, "configuration file used by the interrupted attempt")
 	fs.StringVar(&runID, "run-id", "", "interrupted logical run id")
 	fs.StringVar(&attemptID, "attempt-id", "", "interrupted execution attempt id")
 	fs.StringVar(&historyStore, "history-store", "", "explicit durable history store")
@@ -81,9 +79,6 @@ func runAttemptRecover(
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "attempt recover does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if strings.TrimSpace(configPath) == "" {
 		fmt.Fprintln(stderr, "attempt recover requires -f or -config")

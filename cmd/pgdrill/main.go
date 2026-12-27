@@ -115,14 +115,12 @@ func runDrill(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	fs.SetOutput(stderr)
 
 	var configPath string
-	var configPathLong string
 	inventory := evidenceFlag(fs, "object-inventory", "trusted S3 version inventory")
 	receipt := evidenceFlag(fs, "object-receipt", "export successful versioned reads to a new file")
 	var runID string
 	var attemptID string
 	var historyDir string
-	fs.StringVar(&configPath, "f", "", "configuration file")
-	fs.StringVar(&configPathLong, "config", "", "configuration file")
+	bindConfigPath(fs, &configPath, "configuration file")
 	fs.StringVar(&runID, "run-id", "", "logical run id")
 	fs.StringVar(&attemptID, "attempt-id", "", "execution attempt id")
 	fs.StringVar(&historyDir, "history-dir", "", "optional local durable history store")
@@ -132,9 +130,6 @@ func runDrill(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "run does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if configPath == "" {
 		fmt.Fprintln(stderr, "run requires -f or -config")
@@ -352,11 +347,9 @@ func runCatalogList(ctx context.Context, args []string, stdout, stderr io.Writer
 	fs.SetOutput(stderr)
 
 	var configPath string
-	var configPathLong string
 	var format string
 	var includeEvidence bool
-	fs.StringVar(&configPath, "f", "", "configuration file")
-	fs.StringVar(&configPathLong, "config", "", "configuration file")
+	bindConfigPath(fs, &configPath, "configuration file")
 	fs.StringVar(&format, "format", "text", "output format: text or json")
 	fs.BoolVar(&includeEvidence, "evidence", false, "include command evidence in json output")
 	if ok, code := parseFlags(fs, args); !ok {
@@ -365,9 +358,6 @@ func runCatalogList(ctx context.Context, args []string, stdout, stderr io.Writer
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "catalog list does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if configPath == "" {
 		fmt.Fprintln(stderr, "catalog list requires -f or -config")
@@ -474,11 +464,9 @@ func runTargetManifest(ctx context.Context, args []string, stdout, stderr io.Wri
 	fs.SetOutput(stderr)
 
 	var configPath string
-	var configPathLong string
 	var drillID string
 	var discover bool
-	fs.StringVar(&configPath, "f", "", "configuration file")
-	fs.StringVar(&configPathLong, "config", "", "configuration file")
+	bindConfigPath(fs, &configPath, "configuration file")
 	fs.StringVar(&drillID, "drill-id", "", "drill id used for generated labels and names")
 	fs.BoolVar(&discover, "discover", false, "discover missing CNPG backup_name and image_name through kubectl")
 	if ok, code := parseFlags(fs, args); !ok {
@@ -487,9 +475,6 @@ func runTargetManifest(ctx context.Context, args []string, stdout, stderr io.Wri
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "target manifest does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if configPath == "" {
 		fmt.Fprintln(stderr, "target manifest requires -f or -config")
@@ -541,14 +526,12 @@ func runTargetVerify(ctx context.Context, args []string, stdout, stderr io.Write
 	fs.SetOutput(stderr)
 
 	var configPath string
-	var configPathLong string
 	var drillID string
 	var attemptID string
 	var discover bool
 	var confirmCreate bool
 	var historyDir string
-	fs.StringVar(&configPath, "f", "", "configuration file")
-	fs.StringVar(&configPathLong, "config", "", "configuration file")
+	bindConfigPath(fs, &configPath, "configuration file")
 	fs.StringVar(&drillID, "drill-id", "", "drill id used for generated labels and report id")
 	fs.StringVar(&attemptID, "attempt-id", "", "execution attempt id")
 	fs.BoolVar(&discover, "discover", false, "discover missing CNPG backup_name and image_name through kubectl")
@@ -560,9 +543,6 @@ func runTargetVerify(ctx context.Context, args []string, stdout, stderr io.Write
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "target verify does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if configPath == "" {
 		fmt.Fprintln(stderr, "target verify requires -f or -config")
@@ -706,11 +686,9 @@ func runDoctor(ctx context.Context, args []string, stdout, stderr io.Writer) int
 	fs := flag.NewFlagSet("doctor", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	var configPath string
-	var configPathLong string
 	var format string
 	var timeout time.Duration
-	fs.StringVar(&configPath, "f", "", "configuration file")
-	fs.StringVar(&configPathLong, "config", "", "configuration file")
+	bindConfigPath(fs, &configPath, "configuration file")
 	fs.StringVar(&format, "format", "text", "output format: text or json")
 	fs.DurationVar(&timeout, "timeout", preflight.DefaultTimeout, "timeout for each version command")
 	if ok, code := parseFlags(fs, args); !ok {
@@ -719,9 +697,6 @@ func runDoctor(ctx context.Context, args []string, stdout, stderr io.Writer) int
 	if fs.NArg() != 0 {
 		fmt.Fprintln(stderr, "doctor does not accept positional arguments")
 		return 2
-	}
-	if configPath == "" {
-		configPath = configPathLong
 	}
 	if configPath == "" {
 		fmt.Fprintln(stderr, "doctor requires -f or -config")

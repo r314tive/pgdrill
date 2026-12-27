@@ -26,6 +26,8 @@ The demo also interrupts a restore and retries it with a new attempt ID.
 - Exclude competing executions and recovery on the same local workspace.
   On Unix, children that retain the inherited lock also block cleanup
   after the executor exits. Operators must still verify process shutdown.
+- Reject empty or repeated configuration paths. Supply one of `-f` or
+  `-config` once. Previously the short flag could silently take precedence.
 - License this source and new builds under Apache-2.0. Earlier releases
   below retain their original terms and identifiers.
 

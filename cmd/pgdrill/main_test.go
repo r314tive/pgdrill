@@ -3089,3 +3089,19 @@ func hasCommandEvidencePath(records []model.EvidenceRecord, path string) bool {
 	}
 	return false
 }
+
+func TestConfigPathHasOneSource(t *testing.T) {
+	for _, command := range []string{"run", "attempt recover", "catalog list", "target manifest", "target verify", "doctor"} {
+		for _, flags := range [][]string{
+			{"-f", "one", "-config", "two"}, {"-config", "one", "-f", "two"},
+			{"-f", "one", "-f", "two"}, {"-config", "one", "-config", "two"},
+			{"-config", " "}, {"-f="},
+		} {
+			args := append(strings.Fields(command), flags...)
+			var stdout, stderr bytes.Buffer
+			if code := run(args, &stdout, &stderr); code != 2 || stdout.Len() != 0 || !strings.Contains(stderr.String(), "configuration") {
+				t.Errorf("%q: code %d, stdout %q, stderr %q", args, code, stdout.String(), stderr.String())
+			}
+		}
+	}
+}
