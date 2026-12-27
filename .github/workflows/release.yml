@@ -159,7 +159,7 @@ jobs:
               "$subject" >/dev/null
           done
       - name: Upload verified release bundle
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: pgdrill-${{ github.ref_name }}
           path: |
@@ -324,7 +324,7 @@ jobs:
               'docker.io/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818'
           } > "dist/pgdrill_${VERSION_NAME}_image.txt"
       - name: Upload verified image metadata
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: pgdrill-${{ github.ref_name }}-image
           path: |

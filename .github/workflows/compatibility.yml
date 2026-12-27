@@ -59,7 +59,7 @@ jobs:
         run: test/integration/native-matrix.sh "${MATRIX_SCOPE}"
       - name: Upload compatibility artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: compatibility-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.scope }}-${{ inputs.target_arch }}
           path: .cache/integration
@@ -92,7 +92,7 @@ jobs:
         run: test/integration/candidate-evidence.sh
       - name: Upload candidate evidence artifacts
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: candidate-evidence-${{ github.run_id }}-${{ github.run_attempt }}-linux-amd64
           path: .cache/integration
