@@ -2,12 +2,12 @@
 
 **PostgreSQL recovery drills for WAL-G, pgBackRest, Barman and pg_probackup.**
 
-Which backup did we restore? How far did PostgreSQL replay WAL? How long
+Which backup was restored? How far did PostgreSQL replay WAL? How long
 did it take, and what did the application actually see?
 
-I built pgdrill because I want the next DBA on call to be able to check
-my answer. The report keeps the selected backup, recovery observations,
-SQL results, timings and cleanup outcome together.
+The next DBA on call can verify the restore from a single report. It
+records the selected backup, recovery observations, SQL results,
+timings and cleanup outcome.
 
 Try one case. A table has 100 rows at backup time. Two transactions add
 rows 101 and 102. Restore to a timestamp between their commits. PostgreSQL

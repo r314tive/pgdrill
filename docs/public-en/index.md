@@ -1,6 +1,6 @@
 # pgdrill
 
-Which backup did we restore? Where did replay stop? How long did it take?
+Which backup was restored? Where did replay stop? How long did it take?
 What data did the application see?
 
 The demo commits rows 101 and 102 after the backup, then restores to a
